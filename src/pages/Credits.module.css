@@ -1,0 +1,687 @@
+
+/* ==============================
+   SECTION LAYOUT
+============================== */
+
+.introSection,
+.teamSection,
+.thanksSection {
+    background-color: var(--color-background);
+}
+
+.contributionSection,
+.websiteSection,
+.exploreSection {
+    background-color: var(--color-surface);
+    border-block: 1px solid var(--color-border);
+}
+
+.inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+    min-width: 0;
+}
+
+
+/* ==============================
+   SHARED TYPOGRAPHY
+============================== */
+
+.heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+}
+
+.eyebrow {
+    color: var(--color-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.sectionTitle {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-section-title);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+.divider {
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-primary);
+}
+
+.introText {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-relaxed);
+}
+
+.description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+}
+
+.cardTitle {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    text-transform: uppercase;
+}
+
+
+/* ==============================
+   BEHIND THE GAME
+============================== */
+
+.introGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2xl);
+}
+
+.introContent {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-lg);
+    min-width: 0;
+}
+
+.introContent .description {
+    font-size: var(--font-size-lg);
+}
+
+
+/* ==============================
+   BRAND VISUAL
+============================== */
+
+.brandVisual {
+    position: relative;
+    display: grid;
+    place-items: center;
+
+    min-height: 300px;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(245, 166, 35, 0.12),
+            transparent 65%
+        ),
+        var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.brandVisual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 32px 32px;
+    pointer-events: none;
+}
+
+.outerRing,
+.innerRing {
+    position: absolute;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+}
+
+.outerRing {
+    width: min(80%, 280px);
+    border: 1px solid rgba(245, 166, 35, 0.2);
+}
+
+.innerRing {
+    width: min(62%, 220px);
+    border: 1px dashed rgba(245, 166, 35, 0.45);
+}
+
+.brandLogo {
+    position: relative;
+    display: block;
+    width: min(40%, 140px);
+    height: auto;
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 0 24px rgba(245, 166, 35, 0.15)
+    );
+}
+
+
+/* ==============================
+   CONTRIBUTION CARDS
+============================== */
+
+.contributionGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+}
+
+.contributionCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+
+    min-width: 0;
+    padding: var(--space-xl);
+
+    background-color: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.iconBox {
+    display: grid;
+    place-items: center;
+
+    width: 62px;
+    height: 62px;
+
+    color: var(--color-primary);
+    background-color: rgba(245, 166, 35, 0.07);
+
+    border: 1px solid rgba(245, 166, 35, 0.2);
+    border-radius: var(--radius-md);
+}
+
+
+/* ==============================
+   TEAM GROUPS
+============================== */
+
+.teamGroups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+}
+
+.teamGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.groupHeading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.groupHeading svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.groupHeading h3 {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+}
+
+.membersGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+}
+
+
+/* ==============================
+   MEMBER CARD
+============================== */
+
+.memberCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+
+    min-width: 0;
+    padding: var(--space-xl);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    text-align: center;
+}
+
+.memberAvatar {
+    display: grid;
+    place-items: center;
+
+    width: 112px;
+    height: 112px;
+
+    overflow: hidden;
+
+    color: var(--color-primary);
+    background-color: rgba(245, 166, 35, 0.06);
+
+    border: 2px solid rgba(245, 166, 35, 0.3);
+    border-radius: 50%;
+}
+
+.memberAvatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.memberContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    min-width: 0;
+}
+
+.memberName {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    overflow-wrap: anywhere;
+}
+
+.memberRole {
+    color: var(--color-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.memberContent .description {
+    margin-top: var(--space-sm);
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   TEAM EMPTY STATE
+============================== */
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+
+    min-height: 260px;
+    padding: clamp(1.5rem, 4vw, 3rem);
+
+    background-color: var(--color-surface);
+
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+
+    text-align: center;
+}
+
+.emptyState > svg {
+    color: var(--color-text-muted);
+}
+
+.emptyState .description {
+    max-width: 500px;
+}
+
+
+/* ==============================
+   WEBSITE DEVELOPMENT
+============================== */
+
+.websitePanel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2xl);
+
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at left center,
+            rgba(245, 166, 35, 0.08),
+            transparent 70%
+        ),
+        var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+}
+
+.websiteContent {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-lg);
+    min-width: 0;
+}
+
+.websiteVisual {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 200px;
+}
+
+.browserFrame {
+    width: min(100%, 300px);
+    overflow: hidden;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid rgba(245, 166, 35, 0.3);
+    border-radius: var(--radius-md);
+
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.browserBar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.browserBar span {
+    display: block;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-primary);
+    border-radius: 50%;
+    opacity: 0.6;
+}
+
+.browserBar span:nth-child(2) {
+    opacity: 0.4;
+}
+
+.browserBar span:nth-child(3) {
+    opacity: 0.2;
+}
+
+.browserContent {
+    display: grid;
+    place-items: center;
+
+    min-height: 160px;
+
+    color: var(--color-primary);
+
+    background: radial-gradient(
+        circle,
+        rgba(245, 166, 35, 0.08),
+        transparent 70%
+    );
+}
+
+
+/* ==============================
+   WEBSITE RESPONSIBILITIES
+============================== */
+
+.responsibilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.responsibilities li {
+    padding: var(--space-sm) var(--space-md);
+
+    color: var(--color-primary);
+    background-color: rgba(245, 166, 35, 0.05);
+
+    border: 1px solid rgba(245, 166, 35, 0.25);
+    border-radius: var(--radius-sm);
+
+    font-size: var(--font-size-sm);
+}
+
+
+/* ==============================
+   SPECIAL THANKS
+============================== */
+
+.thanksContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+
+    text-align: center;
+}
+
+.thanksIcon {
+    color: var(--color-primary);
+}
+
+.thanksContent .description {
+    max-width: 700px;
+    font-size: var(--font-size-lg);
+}
+
+.thanksList {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.thanksList li {
+    padding: var(--space-sm) var(--space-lg);
+
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   EXPLORE PROJECT
+============================== */
+
+.explorePanel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+
+    background-color: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    text-align: center;
+}
+
+.exploreActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+
+    padding-top: var(--space-sm);
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 767px) {
+
+    .inner {
+        gap: var(--space-xl);
+    }
+
+    .eyebrow {
+        font-size: var(--font-size-xs);
+    }
+
+    .introText {
+        font-size: var(--font-size-lg);
+    }
+
+    .introContent .description,
+    .thanksContent .description {
+        font-size: var(--font-size-base);
+    }
+
+    .brandVisual {
+        min-height: 240px;
+    }
+
+    .contributionCard,
+    .memberCard {
+        padding: var(--space-lg);
+    }
+
+    .memberAvatar {
+        width: 96px;
+        height: 96px;
+    }
+
+    .websiteContent {
+        align-items: center;
+        text-align: center;
+    }
+
+    .responsibilities {
+        justify-content: center;
+    }
+
+    .exploreActions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .exploreActions > * {
+        width: 100%;
+    }
+
+}
+
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (min-width: 768px) {
+
+    .contributionGrid,
+    .membersGrid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .websitePanel {
+        grid-template-columns:
+            minmax(0, 0.8fr)
+            minmax(0, 1.2fr);
+    }
+
+}
+
+
+/* ==============================
+   DESKTOP
+============================== */
+
+@media (min-width: 1024px) {
+
+    .inner {
+        gap: var(--space-3xl);
+    }
+
+    .introGrid {
+        grid-template-columns:
+            minmax(0, 1.15fr)
+            minmax(0, 0.85fr);
+
+        gap: var(--space-3xl);
+    }
+
+    .brandVisual {
+        min-height: 360px;
+    }
+
+    .contributionGrid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+    }
+
+    .membersGrid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .websitePanel {
+        gap: var(--space-3xl);
+    }
+
+}
