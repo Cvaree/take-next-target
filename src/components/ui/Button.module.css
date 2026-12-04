@@ -1,0 +1,199 @@
+
+/* ==============================
+   BASE BUTTON
+============================== */
+
+.button {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-xs);
+
+    width: fit-content;
+    max-width: 100%;
+
+    font-family: var(--font-primary);
+    font-weight: var(--font-weight-bold);
+
+    line-height: var(--line-height-tight);
+    text-align: center;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+
+}
+
+.button:not(:disabled):active {
+
+    transform: translateY(1px);
+
+}
+
+.button svg {
+
+    flex-shrink: 0;
+
+}
+
+
+/* ==============================
+   PRIMARY BUTTON
+============================== */
+
+.primary {
+
+    background-color: var(--color-primary);
+    color: var(--color-black);
+
+}
+
+.primary:not(:disabled):hover {
+
+    background-color: var(--color-primary-hover);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ==============================
+   SECONDARY BUTTON
+============================== */
+
+.secondary {
+
+    background-color: var(--color-surface-light);
+    color: var(--color-text-primary);
+
+    border-color: var(--color-border);
+
+}
+
+.secondary:not(:disabled):hover {
+
+    background-color: var(--color-surface);
+
+    border-color: var(--color-text-secondary);
+
+}
+
+
+/* ==============================
+   OUTLINE BUTTON
+============================== */
+
+.outline {
+
+    background-color: transparent;
+    color: var(--color-primary);
+
+    border-color: var(--color-primary);
+
+}
+
+.outline:not(:disabled):hover {
+
+    background-color: var(--color-primary);
+    color: var(--color-black);
+
+}
+
+
+/* ==============================
+   BUTTON SIZES
+============================== */
+
+.sm {
+
+    min-height: 36px;
+
+    padding:
+        var(--space-xs)
+        var(--space-md);
+
+    font-size: var(--font-size-sm);
+
+}
+
+.md {
+
+    min-height: 44px;
+
+    padding:
+        var(--space-sm)
+        var(--space-xl);
+
+    font-size: var(--font-size-lg);
+
+}
+
+.lg {
+
+    min-height: 54px;
+
+    padding:
+        var(--space-md)
+        var(--space-2xl);
+
+    font-size: var(--font-size-xl);
+
+}
+
+
+/* ==============================
+   FULL WIDTH
+============================== */
+
+.fullWidth {
+
+    width: 100%;
+
+}
+
+
+/* ==============================
+   DISABLED STATE
+============================== */
+
+.button:disabled {
+
+    opacity: 0.7;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .button {
+
+        transition: none;
+
+    }
+
+    .button:not(:disabled):hover,
+    .button:not(:disabled):active {
+
+        transform: none;
+
+    }
+
+}

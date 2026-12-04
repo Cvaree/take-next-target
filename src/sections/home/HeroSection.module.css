@@ -1,0 +1,372 @@
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+
+    min-height: calc(100vh - var(--header-height));
+    min-height: calc(100svh - var(--header-height));
+
+    padding-block: var(--space-3xl);
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    background-color: var(--color-background);
+
+}
+
+
+/* ==============================
+   BACKGROUND IMAGE
+============================== */
+
+.backgroundImage {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transform-origin: center;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+}
+
+
+/* ==============================
+   OVERLAYS
+============================== */
+
+.overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+
+        90deg,
+
+        rgba(0, 0, 0, 0.82) 0%,
+
+        rgba(0, 0, 0, 0.55) 50%,
+
+        rgba(0, 0, 0, 0.25) 100%
+
+    );
+
+    z-index: 1;
+
+    pointer-events: none;
+
+}
+
+
+.bottomOverlay {
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    height: 25%;
+
+    background: linear-gradient(
+
+        to bottom,
+
+        transparent,
+
+        var(--color-background)
+
+    );
+
+    z-index: 2;
+
+    pointer-events: none;
+
+}
+
+
+/* ==============================
+   HERO CONTENT
+============================== */
+
+.heroInner {
+
+    position: relative;
+
+    z-index: 3;
+
+    width: 100%;
+
+}
+
+
+.content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: var(--space-lg);
+
+    width: 100%;
+    max-width: 850px;
+
+}
+
+
+/* ==============================
+   ANIMATED LOGO
+============================== */
+
+.logo {
+
+    position: relative;
+
+    width: 180px;
+    height: 120px;
+
+    margin-left: -22px;
+
+    overflow: hidden;
+
+    flex-shrink: 0;
+
+}
+
+
+.logoArrowFirst,
+.logoArrowSecond {
+
+    position: absolute;
+
+    top: -48px;
+
+    width: 220px;
+    height: 220px;
+
+    max-width: none;
+
+    object-fit: contain;
+
+    pointer-events: none;
+
+}
+
+
+.logoArrowFirst {
+
+    left: -70px;
+
+}
+
+
+.logoArrowSecond {
+
+    left: -27px;
+
+}
+
+
+/* ==============================
+   EYEBROW
+============================== */
+
+.eyebrow {
+
+    color: var(--color-primary);
+
+    font-size: var(--font-size-sm);
+
+    font-weight: var(--font-weight-bold);
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.16em;
+
+}
+
+
+/* ==============================
+   HERO TITLE
+============================== */
+
+.title {
+
+    font-size: var(--font-size-hero-title);
+
+    font-weight: var(--font-weight-bold);
+
+    line-height: var(--line-height-tight);
+
+    color: var(--color-text-primary);
+
+    text-transform: uppercase;
+
+    overflow-wrap: break-word;
+
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+}
+
+
+/* ==============================
+   HERO DESCRIPTION
+============================== */
+
+.description {
+
+    max-width: 620px;
+
+    font-size: var(--font-size-lg);
+
+    line-height: var(--line-height-relaxed);
+
+    color: var(--color-text-primary);
+
+    font-weight: var(--font-weight-medium);
+
+}
+
+
+/* ==============================
+   HERO ACTIONS
+============================== */
+
+.actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: var(--space-md);
+
+    margin-top: var(--space-sm);
+
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 767px) {
+
+    .hero {
+
+        padding-block: var(--space-2xl);
+
+    }
+
+
+    .content {
+
+        gap: var(--space-md);
+
+    }
+
+
+    .backgroundImage {
+
+        object-position: 60% center;
+
+    }
+
+
+    .overlay {
+
+        background: linear-gradient(
+
+            90deg,
+
+            rgba(0, 0, 0, 0.78),
+
+            rgba(0, 0, 0, 0.48)
+
+        );
+
+    }
+
+
+    .logo {
+
+        transform: scale(0.8);
+
+        transform-origin: left center;
+
+        height: 100px;
+
+    }
+
+
+    .title {
+
+        font-size: clamp(2.5rem, 10vw, 4rem);
+
+    }
+
+
+    .description {
+
+        font-size: var(--font-size-base);
+
+    }
+
+
+    .eyebrow {
+
+        font-size: var(--font-size-xs);
+
+        letter-spacing: 0.12em;
+
+    }
+
+}
+
+
+/* ==============================
+   DESKTOP
+============================== */
+
+@media (min-width: 1024px) {
+
+    .hero {
+
+        padding-block: var(--space-4xl);
+
+    }
+
+
+    .description {
+
+        font-size: var(--font-size-xl);
+
+    }
+
+}

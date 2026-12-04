@@ -1,0 +1,678 @@
+
+/* ==============================
+   CONTACT SECTION
+============================== */
+
+.contactSection {
+    background-color: var(--color-background);
+}
+
+.contactGrid {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: var(--space-2xl);
+}
+
+
+/* ==============================
+   CONTACT INFORMATION
+============================== */
+
+.contactInfo {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-xl);
+
+    min-width: 0;
+}
+
+
+/* ==============================
+   SHARED HEADINGS
+============================== */
+
+.heading {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: var(--space-sm);
+}
+
+.eyebrow {
+    color: var(--color-primary);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.sectionTitle {
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-section-title);
+    font-weight: var(--font-weight-bold);
+
+    line-height: var(--line-height-tight);
+
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+.divider {
+    display: block;
+
+    width: 60px;
+    height: 3px;
+
+    background-color: var(--color-primary);
+}
+
+.description {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-lg);
+
+    line-height: var(--line-height-relaxed);
+}
+
+
+/* ==============================
+   INQUIRY CARDS
+============================== */
+
+.inquiryList {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-md);
+}
+
+.inquiryCard {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: var(--space-md);
+
+    padding: var(--space-lg);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    min-width: 0;
+}
+
+.inquiryIcon {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    color: var(--color-primary);
+    background-color: rgba(245, 166, 35, 0.07);
+
+    border: 1px solid rgba(245, 166, 35, 0.2);
+    border-radius: var(--radius-sm);
+}
+
+.inquiryContent {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-xs);
+
+    min-width: 0;
+}
+
+.inquiryContent h3,
+.emailInfo h3 {
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+}
+
+.inquiryContent p,
+.emailInfo p {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-base);
+
+    line-height: var(--line-height-relaxed);
+}
+
+
+/* ==============================
+   CONTACT EMAIL
+============================== */
+
+.emailInfo {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: var(--space-md);
+
+    padding-block: var(--space-lg);
+
+    border-top: 1px solid var(--color-border);
+}
+
+.emailInfo > svg {
+    flex-shrink: 0;
+
+    color: var(--color-primary);
+}
+
+.emailInfo > div {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-xs);
+
+    min-width: 0;
+}
+
+.emailInfo a {
+    color: var(--color-primary);
+
+    overflow-wrap: anywhere;
+}
+
+.emailInfo a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==============================
+   CONTACT FORM PANEL
+============================== */
+
+.formPanel {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-xl);
+
+    min-width: 0;
+
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.formTitle {
+    color: var(--color-text-primary);
+
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: var(--font-weight-bold);
+
+    line-height: var(--line-height-tight);
+
+    text-transform: uppercase;
+}
+
+.formIntro {
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-sm);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-lg);
+
+    min-width: 0;
+}
+
+
+/* ==============================
+   FORM FIELDS
+============================== */
+
+.field {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-sm);
+
+    min-width: 0;
+}
+
+.field label {
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+}
+
+.field label span {
+    color: var(--color-primary);
+}
+
+.input {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+
+    box-sizing: border-box;
+
+    padding:
+        var(--space-sm)
+        var(--space-md);
+
+    background-color: var(--color-background);
+
+    color: var(--color-text-primary);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-family: inherit;
+    font-size: 1rem;
+
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.input::placeholder {
+    color: var(--color-text-muted);
+
+    opacity: 1;
+}
+
+.input:hover {
+    border-color: #666666;
+}
+
+.input:focus {
+    outline: none;
+
+    border-color: var(--color-primary);
+
+    box-shadow:
+        0 0 0 3px rgba(245, 166, 35, 0.1);
+}
+
+
+/* ==============================
+   SELECT AND TEXTAREA
+============================== */
+
+select.input {
+    cursor: pointer;
+
+    color-scheme: dark;
+}
+
+select.input option {
+    background-color: var(--color-surface);
+
+    color: var(--color-text-primary);
+}
+
+textarea.input {
+    min-height: 160px;
+
+    line-height: var(--line-height-relaxed);
+
+    resize: vertical;
+}
+
+
+/* ==============================
+   VALIDATION ERRORS
+============================== */
+
+.invalidInput,
+.invalidInput:hover,
+.invalidInput:focus {
+    border-color: #ef4444;
+}
+
+.invalidInput:focus {
+    box-shadow:
+        0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+.fieldError {
+    color: #f87171;
+
+    font-size: var(--font-size-sm);
+
+    line-height: 1.5;
+}
+
+.fieldFooter {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: var(--space-sm);
+}
+
+.characterCount {
+    margin-left: auto;
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-sm);
+
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==============================
+   FORM STATUS
+============================== */
+
+.errorStatus {
+    color: #f87171;
+
+    font-size: var(--font-size-sm);
+}
+
+.validationStatus {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: var(--space-md);
+
+    padding: var(--space-md);
+
+    background-color: rgba(245, 166, 35, 0.05);
+
+    border: 1px solid rgba(245, 166, 35, 0.35);
+    border-left: 3px solid var(--color-primary);
+
+    border-radius: var(--radius-sm);
+}
+
+.validationStatus > svg {
+    color: var(--color-primary);
+
+    flex-shrink: 0;
+}
+
+.validationStatus strong {
+    display: block;
+
+    margin-bottom: var(--space-xs);
+
+    color: var(--color-primary);
+
+    font-weight: var(--font-weight-bold);
+}
+
+.validationStatus p {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-sm);
+
+    line-height: var(--line-height-relaxed);
+}
+
+.formNotice {
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-sm);
+
+    line-height: var(--line-height-relaxed);
+
+    text-align: center;
+}
+
+
+/* ==============================
+   DISCORD SECTION
+============================== */
+
+.discordSection {
+    background-color: var(--color-surface);
+
+    border-block: 1px solid var(--color-border);
+}
+
+.discordPanel {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: var(--space-xl);
+
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at left center,
+            rgba(88, 101, 242, 0.10),
+            transparent 65%
+        ),
+        var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.discordVisual {
+    display: grid;
+    place-items: center;
+
+    width: 100px;
+    height: 100px;
+
+    background-color: rgba(88, 101, 242, 0.12);
+
+    color: #818cf8;
+
+    border: 1px solid rgba(88, 101, 242, 0.35);
+    border-radius: var(--radius-lg);
+}
+
+.discordVisual svg {
+    width: 52px;
+    height: 52px;
+}
+
+.discordContent {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-sm);
+
+    min-width: 0;
+}
+
+.discordAction {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: var(--space-sm);
+}
+
+.unavailableNote {
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-xs);
+}
+
+
+/* ==============================
+   DEVELOPMENT TEAM
+============================== */
+
+.teamSection {
+    background-color: var(--color-background);
+}
+
+.teamContent {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: var(--space-lg);
+
+    text-align: center;
+}
+
+.teamLogo {
+    display: block;
+
+    width: min(100%, 110px);
+    height: auto;
+
+    object-fit: contain;
+}
+
+.teamContent .description {
+    max-width: 650px;
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 767px) {
+
+    .contactGrid {
+        gap: var(--space-xl);
+    }
+
+    .eyebrow {
+        font-size: var(--font-size-xs);
+    }
+
+    .description {
+        font-size: var(--font-size-base);
+    }
+
+    .inquiryCard {
+        padding: var(--space-md);
+    }
+
+    .inquiryIcon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .discordPanel {
+        justify-items: center;
+
+        text-align: center;
+    }
+
+    .discordAction {
+        align-items: center;
+
+        width: 100%;
+    }
+
+    .discordAction > *,
+    .teamContent > a {
+        width: 100%;
+    }
+
+}
+
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (min-width: 768px) {
+
+    .discordPanel {
+        grid-template-columns:
+            auto minmax(0, 1fr);
+    }
+
+    .discordAction {
+        grid-column: 2;
+    }
+
+}
+
+
+/* ==============================
+   DESKTOP
+============================== */
+
+@media (min-width: 1024px) {
+
+    .contactGrid {
+        grid-template-columns:
+            minmax(0, 0.85fr)
+            minmax(0, 1.15fr);
+
+        gap: var(--space-3xl);
+    }
+
+    .discordPanel {
+        grid-template-columns:
+            auto
+            minmax(0, 1fr)
+            auto;
+    }
+
+    .discordAction {
+        grid-column: auto;
+
+        align-items: center;
+    }
+
+    .description {
+        font-size: var(--font-size-lg);
+    }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .input {
+        transition: none;
+    }
+
+}

@@ -1,0 +1,687 @@
+
+/* ==============================
+   PAGE LAYOUT
+============================== */
+
+.statusSection {
+    background-color: var(--color-background);
+}
+
+.inner {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-2xl);
+
+    min-width: 0;
+}
+
+.subsection {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-xl);
+
+    min-width: 0;
+}
+
+
+/* ==============================
+   SHARED HEADINGS
+============================== */
+
+.heading {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: var(--space-sm);
+}
+
+.eyebrow {
+    color: var(--color-primary);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.sectionTitle {
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-section-title);
+    font-weight: var(--font-weight-bold);
+
+    line-height: var(--line-height-tight);
+
+    text-transform: uppercase;
+}
+
+.divider {
+    display: block;
+
+    width: 60px;
+    height: 3px;
+
+    background-color: var(--color-primary);
+}
+
+.description {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+}
+
+.monitoringNote {
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+}
+
+
+/* ==============================
+   OVERALL SYSTEM STATUS
+============================== */
+
+.overallStatus {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: var(--space-lg);
+
+    padding: clamp(1.5rem, 4vw, 3rem);
+
+    background:
+        radial-gradient(
+            ellipse at left top,
+            rgba(245, 166, 35, 0.05),
+            transparent 65%
+        ),
+        var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--status-color);
+
+    border-radius: var(--radius-lg);
+}
+
+.overallIcon {
+    display: grid;
+    place-items: center;
+
+    width: 72px;
+    height: 72px;
+
+    flex-shrink: 0;
+
+    color: var(--status-color);
+
+    background-color: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.overallContent {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-md);
+
+    min-width: 0;
+}
+
+.overallTitle {
+    color: var(--status-color);
+
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: var(--font-weight-bold);
+
+    line-height: var(--line-height-tight);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   STATUS STATISTICS
+============================== */
+
+.statsGrid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: var(--space-md);
+}
+
+.statCard {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-sm);
+
+    min-width: 0;
+
+    padding: clamp(1rem, 3vw, 2rem);
+
+    overflow: hidden;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    text-align: center;
+}
+
+.statCard::after {
+    content: '';
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 0;
+
+    width: 35%;
+    height: 2px;
+
+    transform: translateX(-50%);
+
+    background-color: var(--status-color);
+
+    opacity: 0.8;
+}
+
+.statValue {
+    color: var(--status-color);
+
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: var(--font-weight-bold);
+
+    line-height: 1;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   SERVICE COMPONENTS
+============================== */
+
+.servicesList {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    overflow: hidden;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.serviceRow {
+    display: grid;
+
+    grid-template-columns:
+        auto minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: var(--space-md);
+
+    padding: var(--space-lg);
+
+    transition:
+        background-color var(--transition-fast);
+}
+
+.serviceRow + .serviceRow {
+    border-top: 1px solid var(--color-border);
+}
+
+.serviceIcon {
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    color: var(--color-text-secondary);
+    background-color: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+.serviceContent {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-xs);
+
+    min-width: 0;
+}
+
+.serviceName {
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+
+    line-height: var(--line-height-tight);
+
+    overflow-wrap: anywhere;
+}
+
+.serviceDescription {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+}
+
+
+/* ==============================
+   INDIVIDUAL SERVICE STATUS
+============================== */
+
+.serviceStatus {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: var(--space-sm);
+
+    width: fit-content;
+
+    grid-column: 2;
+
+    padding:
+        var(--space-xs)
+        var(--space-md);
+
+    background-color: var(--color-background);
+
+    color: var(--status-color);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.statusDot {
+    display: block;
+
+    width: 9px;
+    height: 9px;
+
+    flex-shrink: 0;
+
+    background-color: var(--status-color);
+
+    border-radius: 50%;
+}
+
+
+/* ==============================
+   INCIDENT HISTORY
+============================== */
+
+.incidentList {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-md);
+}
+
+.incidentCard {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-md);
+
+    padding: var(--space-xl);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.incidentHeader {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: var(--space-md);
+}
+
+.incidentState {
+    color: var(--color-primary);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+
+    text-transform: uppercase;
+}
+
+.incidentDate {
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-sm);
+}
+
+
+/* ==============================
+   EMPTY STATE
+============================== */
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-md);
+
+    min-height: 260px;
+
+    padding: clamp(1.5rem, 4vw, 3rem);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    text-align: center;
+}
+
+.emptyState > svg {
+    color: var(--color-text-muted);
+}
+
+.emptyTitle {
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+
+    line-height: var(--line-height-tight);
+
+    text-transform: uppercase;
+}
+
+.emptyState p {
+    max-width: 650px;
+}
+
+
+/* ==============================
+   SUPPORT PANEL
+============================== */
+
+.supportPanel {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: var(--space-xl);
+
+    padding: clamp(1.5rem, 4vw, 3rem);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.supportIcon {
+    display: grid;
+    place-items: center;
+
+    width: 72px;
+    height: 72px;
+
+    color: var(--color-primary);
+
+    background-color: rgba(245, 166, 35, 0.07);
+
+    border: 1px solid rgba(245, 166, 35, 0.2);
+    border-radius: var(--radius-md);
+}
+
+.supportContent {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-sm);
+
+    min-width: 0;
+}
+
+.supportTitle {
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+
+    text-transform: uppercase;
+}
+
+.supportActions {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-sm);
+}
+
+
+/* ==============================
+   HOVER EFFECTS
+============================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .serviceRow:hover {
+        background-color: rgba(255, 255, 255, 0.025);
+    }
+
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 767px) {
+
+    .inner {
+        gap: var(--space-xl);
+    }
+
+    .overallStatus {
+        flex-direction: column;
+    }
+
+    .overallIcon,
+    .supportIcon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .eyebrow {
+        font-size: var(--font-size-xs);
+    }
+
+    .description {
+        font-size: var(--font-size-base);
+    }
+
+    .statLabel {
+        font-size: var(--font-size-xs);
+    }
+
+    .serviceRow {
+        align-items: start;
+
+        padding: var(--space-md);
+    }
+
+    .serviceIcon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .serviceIcon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .serviceDescription {
+        font-size: var(--font-size-sm);
+    }
+
+    .serviceStatus {
+        max-width: 100%;
+
+        padding-inline: var(--space-sm);
+    }
+
+    .supportPanel {
+        justify-items: center;
+
+        text-align: center;
+    }
+
+    .supportActions {
+        width: 100%;
+    }
+
+}
+
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (min-width: 768px) {
+
+    .statsGrid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+    }
+
+    .serviceRow {
+        grid-template-columns:
+
+            auto
+
+            minmax(0, 1fr)
+
+            minmax(0, auto);
+    }
+
+    .serviceStatus {
+        grid-column: auto;
+
+        justify-self: end;
+    }
+
+    .supportPanel {
+        grid-template-columns:
+            auto minmax(0, 1fr);
+    }
+
+    .supportActions {
+        grid-column: 2;
+
+        align-items: flex-start;
+    }
+
+}
+
+
+/* ==============================
+   DESKTOP
+============================== */
+
+@media (min-width: 1024px) {
+
+    .inner {
+        gap: var(--space-3xl);
+    }
+
+    .statsGrid {
+        gap: var(--space-lg);
+    }
+
+    .serviceRow {
+        padding: var(--space-xl);
+    }
+
+    .supportPanel {
+        grid-template-columns:
+
+            auto
+
+            minmax(0, 1fr)
+
+            minmax(180px, auto);
+    }
+
+    .supportActions {
+        grid-column: auto;
+    }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .serviceRow {
+        transition: none;
+    }
+
+}

@@ -1,0 +1,243 @@
+
+import {
+    motion as Motion,
+    useReducedMotion
+} from 'motion/react';
+
+import { ArrowRight } from 'lucide-react';
+
+import Button from '../../components/ui/Button';
+
+import styles from './SupportSection.module.css';
+
+
+const patreonUrl = null;
+
+
+export default function SupportSection() {
+
+    const shouldReduceMotion = useReducedMotion();
+
+
+    return (
+
+        <section
+
+            id="future"
+
+            className={`section ${styles.supportSection}`}
+
+            aria-labelledby="support-section-title"
+
+        >
+
+            <div className="container">
+
+                <Motion.div
+
+                    className={styles.panel}
+
+                    initial={
+                        shouldReduceMotion
+                            ? false
+                            : {
+                                opacity: 0,
+                                y: 35
+                            }
+                    }
+
+                    whileInView={{
+                        opacity: 1,
+                        y: 0
+                    }}
+
+                    viewport={{
+                        once: true,
+                        amount: 0.15
+                    }}
+
+                    transition={{
+                        duration: shouldReduceMotion
+                            ? 0
+                            : 0.7,
+
+                        ease: [0.16, 1, 0.3, 1]
+                    }}
+
+                >
+
+                    {/* Support content */}
+
+                    <div className={styles.content}>
+
+                        <span className={styles.eyebrow}>
+
+                            Be part of the journey
+
+                        </span>
+
+
+                        <h2
+
+                            id="support-section-title"
+
+                            className={styles.title}
+
+                        >
+
+                            Support Development
+
+                        </h2>
+
+
+                        <span
+
+                            className={styles.divider}
+
+                            aria-hidden="true"
+
+                        />
+
+
+                        <p className={styles.description}>
+
+                            Help shape the future of Take Next
+                            Target. Follow the development,
+                            share your feedback and support
+                            the project as it moves forward.
+
+                        </p>
+
+
+                        {/* Support actions */}
+
+                        <div className={styles.actions}>
+
+                            <Button
+
+                                variant="primary"
+
+                                size="lg"
+
+                                href={patreonUrl || undefined}
+
+                                disabled={!patreonUrl}
+
+                                target={
+                                    patreonUrl
+                                        ? '_blank'
+                                        : undefined
+                                }
+
+                                rel={
+                                    patreonUrl
+                                        ? 'noopener noreferrer'
+                                        : undefined
+                                }
+
+                            >
+
+                                <img
+
+                                    src="/assets/logos/Patreon_logomark_2023.svg.png"
+
+                                    alt=""
+
+                                    className={styles.patreonIcon}
+
+                                />
+
+                                SUPPORT ON PATREON
+
+                            </Button>
+
+
+                            <Button
+
+                                variant="outline"
+
+                                size="lg"
+
+                                to="/community"
+
+                            >
+
+                                EXPLORE COMMUNITY
+
+                                <ArrowRight size={20} />
+
+                            </Button>
+
+                        </div>
+
+
+                        {!patreonUrl && (
+
+                            <p className={styles.supportNote}>
+
+                                Patreon support is not
+                                available yet.
+
+                            </p>
+
+                        )}
+
+                    </div>
+
+
+                    {/* Decorative brand visual */}
+
+                    <div
+
+                        className={styles.visual}
+
+                        aria-hidden="true"
+
+                    >
+
+                        <div className={styles.glow} />
+
+
+                        <div className={styles.outerRing} />
+
+
+                        <div className={styles.middleRing} />
+
+
+                        <div className={styles.innerRing} />
+
+
+                        <div className={styles.logoContainer}>
+
+                            <img
+
+                                src="/assets/logos/TakeNextLogo.png"
+
+                                alt=""
+
+                                loading="lazy"
+
+                                decoding="async"
+
+                                className={styles.logo}
+
+                            />
+
+                        </div>
+
+
+                        <span className={styles.markerLeft} />
+
+                        <span className={styles.markerRight} />
+
+                    </div>
+
+                </Motion.div>
+
+            </div>
+
+        </section>
+
+    );
+
+}

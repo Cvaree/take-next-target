@@ -1,0 +1,122 @@
+
+:root {
+
+    /* ==============================
+       COLORS
+    ============================== */
+
+    --color-background: #101010;
+    --color-surface: #1c1c1c;
+    --color-surface-light: #282828;
+
+    --color-primary: #f5a623;
+    --color-primary-hover: #ffba49;
+    --color-secondary: #d94b32;
+
+    --color-text-primary: #f5f5f5;
+    --color-text-secondary: #b3b3b3;
+    --color-text-muted: #999999;
+
+    --color-border: #363636;
+
+    --color-white: #ffffff;
+    --color-black: #000000;
+
+
+    /* ==============================
+       TYPOGRAPHY
+    ============================== */
+
+    --font-primary: 'Rajdhani', Arial, sans-serif;
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 2rem;
+    --font-size-4xl: 3rem;
+
+    --font-size-section-title: clamp(2rem, 4vw, 3.5rem);
+    --font-size-hero-title: clamp(3rem, 7vw, 6rem);
+
+    --line-height-tight: 1.1;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.7;
+
+
+    /* ==============================
+       SPACING
+    ============================== */
+
+    --space-2xs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+    --space-4xl: 6rem;
+    --space-5xl: 8rem;
+
+
+    /* ==============================
+       LAYOUT
+    ============================== */
+
+    --container-max-width: 1440px;
+    --container-padding: clamp(1rem, 4vw, 3rem);
+
+    --header-height: 80px;
+    --section-padding: clamp(3rem, 7vw, 7rem);
+
+
+    /* ==============================
+       BORDER RADIUS
+    ============================== */
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+
+
+    /* ==============================
+       SHADOWS
+    ============================== */
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.4);
+
+
+    /* ==============================
+       TRANSITIONS
+    ============================== */
+
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 500ms ease;
+
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+
+    /* ==============================
+       Z-INDEX
+    ============================== */
+
+    --z-base: 0;
+    --z-overlay: 10;
+    --z-header: 100;
+    --z-dropdown: 200;
+    --z-modal: 500;
+    --z-lightbox: 600;
+
+}

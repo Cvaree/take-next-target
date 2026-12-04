@@ -1,0 +1,182 @@
+
+/* ==============================
+   ABOUT GAME SECTION
+============================== */
+
+.aboutSection {
+
+    position: relative;
+
+    isolation: isolate;
+
+    background-color: var(--color-surface);
+
+    background-image:
+
+        linear-gradient(
+            to bottom,
+            var(--color-background) 0%,
+            transparent 12%,
+            transparent 88%,
+            var(--color-background) 100%
+        ),
+
+        radial-gradient(
+            ellipse at 100% 25%,
+            rgba(245, 166, 35, 0.055),
+            transparent 45%
+        ),
+
+        radial-gradient(
+            ellipse at 0% 75%,
+            rgba(217, 75, 50, 0.045),
+            transparent 45%
+        );
+
+}
+
+
+.inner {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-2xl);
+
+    min-width: 0;
+
+}
+
+
+/* ==============================
+   SECTION HEADING
+============================== */
+
+.heading {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: var(--space-sm);
+
+}
+
+
+.eyebrow {
+
+    font-size: var(--font-size-sm);
+
+    font-weight: var(--font-weight-bold);
+
+    letter-spacing: 0.16em;
+
+    text-transform: uppercase;
+
+    color: var(--color-primary);
+
+}
+
+
+.title {
+
+    font-size: var(--font-size-section-title);
+
+    font-weight: var(--font-weight-bold);
+
+    text-transform: uppercase;
+
+    color: var(--color-text-primary);
+
+}
+
+
+.divider {
+
+    display: block;
+
+    width: 60px;
+    height: 3px;
+
+    margin-top: var(--space-xs);
+
+    background-color: var(--color-primary);
+
+}
+
+
+/* ==============================
+   FEATURES
+============================== */
+
+.features {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-3xl);
+
+}
+
+
+/* ==============================
+   SECTION ACTIONS
+============================== */
+
+.actions {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-top: var(--space-md);
+
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 767px) {
+
+    .eyebrow {
+
+        font-size: var(--font-size-xs);
+
+    }
+
+
+    .actions > * {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* ==============================
+   DESKTOP
+============================== */
+
+@media (min-width: 1024px) {
+
+    .inner {
+
+        gap: var(--space-3xl);
+
+    }
+
+
+    .features {
+
+        gap: var(--space-5xl);
+
+    }
+
+}

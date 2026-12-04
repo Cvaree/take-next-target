@@ -1,0 +1,784 @@
+
+/* ==============================
+   NEWS PAGE
+============================== */
+
+.newsSection {
+
+    background-color: var(--color-background);
+
+}
+
+
+.inner {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-3xl);
+
+    min-width: 0;
+
+}
+
+
+/* ==============================
+   SHARED SECTION HEADING
+============================== */
+
+.heading {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: var(--space-sm);
+
+}
+
+
+.eyebrow {
+
+    color: var(--color-primary);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+
+}
+
+
+.sectionTitle {
+
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-section-title);
+    font-weight: var(--font-weight-bold);
+
+    text-transform: uppercase;
+
+}
+
+
+.divider {
+
+    display: block;
+
+    width: 60px;
+    height: 3px;
+
+    background-color: var(--color-primary);
+
+}
+
+
+/* ==============================
+   FEATURED SECTION
+============================== */
+
+.featuredSection {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-xl);
+
+}
+
+
+.featuredArticle {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    overflow: hidden;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+}
+
+
+/* ==============================
+   FEATURED MEDIA
+============================== */
+
+.featuredMedia {
+
+    position: relative;
+
+    aspect-ratio: 16 / 10;
+
+    overflow: hidden;
+
+    min-width: 0;
+
+    background-color: var(--color-surface-light);
+
+}
+
+
+.featuredImage {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 700ms var(--ease-out);
+
+}
+
+
+.featuredMedia::after {
+
+    content: '';
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+
+        to bottom,
+
+        transparent 65%,
+
+        var(--color-surface)
+
+    );
+
+    pointer-events: none;
+
+}
+
+
+.previewLabel {
+
+    position: absolute;
+
+    top: var(--space-md);
+    left: var(--space-md);
+
+    z-index: 1;
+
+    padding:
+        var(--space-2xs)
+        var(--space-sm);
+
+    background-color: rgba(0, 0, 0, 0.85);
+
+    color: var(--color-primary);
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+
+    border-radius: var(--radius-sm);
+
+}
+
+
+/* ==============================
+   FEATURED CONTENT
+============================== */
+
+.featuredContent {
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: flex-start;
+
+    gap: var(--space-md);
+
+    min-width: 0;
+
+    padding: clamp(1.5rem, 4vw, 3rem);
+
+}
+
+
+.articleCategory {
+
+    color: var(--color-primary);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+
+}
+
+
+.featuredTitle {
+
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+
+    font-weight: var(--font-weight-bold);
+
+    line-height: var(--line-height-tight);
+
+    color: var(--color-text-primary);
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.featuredDescription {
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-lg);
+
+    line-height: var(--line-height-relaxed);
+
+}
+
+
+/* ==============================
+   NEWS ARCHIVE
+============================== */
+
+.archive {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-xl);
+
+    min-width: 0;
+
+}
+
+
+/* ==============================
+   MAIN TABS
+============================== */
+
+.tabs {
+
+    display: flex;
+
+    align-items: stretch;
+
+    gap: var(--space-sm);
+
+    padding-bottom: var(--space-md);
+
+    border-bottom: 1px solid var(--color-border);
+
+}
+
+
+.tab {
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-sm);
+
+    min-height: 52px;
+
+    padding:
+        var(--space-sm)
+        var(--space-xl);
+
+    background-color: var(--color-surface);
+
+    color: var(--color-text-secondary);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-family: var(--font-primary);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast);
+
+}
+
+
+.tab:hover {
+
+    color: var(--color-primary);
+
+    border-color: var(--color-primary);
+
+}
+
+
+.activeTab,
+.activeTab:hover {
+
+    background-color: var(--color-primary);
+
+    color: var(--color-black);
+
+    border-color: var(--color-primary);
+
+}
+
+
+.tab svg {
+
+    flex-shrink: 0;
+
+}
+
+
+/* ==============================
+   CATEGORY FILTERS
+============================== */
+
+.filters {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: var(--space-sm);
+
+}
+
+
+.filterButton {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding:
+        var(--space-xs)
+        var(--space-md);
+
+    background-color: transparent;
+
+    color: var(--color-text-secondary);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+
+    cursor: pointer;
+
+    transition:
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        background-color var(--transition-fast);
+
+}
+
+
+.filterButton:hover {
+
+    color: var(--color-primary);
+
+    border-color: var(--color-primary);
+
+}
+
+
+.activeFilter {
+
+    color: var(--color-primary);
+
+    border-color: var(--color-primary);
+
+    background-color: rgba(245, 166, 35, 0.06);
+
+}
+
+
+/* ==============================
+   RESULTS COUNT
+============================== */
+
+.resultsCount {
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-sm);
+
+    margin-bottom: calc(-1 * var(--space-sm));
+
+}
+
+
+/* ==============================
+   ARTICLE GRID
+============================== */
+
+.newsGrid {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: var(--space-lg);
+
+    width: 100%;
+
+}
+
+
+/* ==============================
+   EMPTY STATE
+============================== */
+
+.emptyState {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-lg);
+
+    min-height: 300px;
+
+    padding:
+        var(--space-3xl)
+        var(--space-lg);
+
+    text-align: center;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+}
+
+
+.emptyState > svg {
+
+    color: var(--color-primary);
+
+}
+
+
+.emptyTitle {
+
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+
+    text-transform: uppercase;
+
+}
+
+
+.emptyDescription {
+
+    max-width: 450px;
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-lg);
+
+    line-height: var(--line-height-relaxed);
+
+}
+
+
+/* ==============================
+   KEYBOARD ACCESSIBILITY
+============================== */
+
+.tab:focus-visible,
+.filterButton:focus-visible {
+
+    outline: 2px solid var(--color-primary);
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==============================
+   HOVER EFFECT
+============================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .featuredMedia:hover .featuredImage {
+
+        transform: scale(1.035);
+
+    }
+
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 767px) {
+
+    .eyebrow {
+
+        font-size: var(--font-size-xs);
+
+    }
+
+
+    .tab {
+
+        flex: 1;
+
+        min-width: 0;
+
+        padding-inline: var(--space-sm);
+
+        font-size: var(--font-size-base);
+
+    }
+
+
+    .tab svg {
+
+        width: 18px;
+        height: 18px;
+
+    }
+
+
+    .featuredDescription,
+    .emptyDescription {
+
+        font-size: var(--font-size-base);
+
+    }
+
+
+    .filters {
+
+        gap: var(--space-xs);
+
+    }
+
+
+    .filterButton {
+
+        font-size: var(--font-size-sm);
+
+    }
+
+}
+
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (min-width: 768px) {
+
+    .featuredArticle {
+
+        grid-template-columns:
+            minmax(0, 1.1fr)
+            minmax(0, 0.9fr);
+
+    }
+
+
+    .featuredMedia {
+
+        aspect-ratio: auto;
+
+        min-height: 300px;
+
+    }
+
+
+    .featuredMedia::after {
+
+        background: linear-gradient(
+
+            to right,
+
+            transparent 70%,
+
+            var(--color-surface)
+
+        );
+
+    }
+
+
+    .newsGrid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* ==============================
+   DESKTOP
+============================== */
+
+@media (min-width: 1024px) {
+
+    .inner {
+
+        gap: var(--space-5xl);
+
+    }
+
+
+    .featuredMedia {
+
+        min-height: 380px;
+
+    }
+
+
+    .featuredContent {
+
+        gap: var(--space-lg);
+
+    }
+
+
+    .featuredDescription {
+
+        font-size: var(--font-size-xl);
+
+    }
+
+
+    .newsGrid {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: var(--space-xl);
+
+    }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .featuredImage,
+    .tab,
+    .filterButton {
+
+        transition: none;
+
+    }
+
+
+    .featuredMedia:hover .featuredImage {
+
+        transform: none;
+
+    }
+
+}
+
+/* ==============================
+   CLICKABLE NEWS CARD
+============================== */
+
+.cardLink {
+
+    color: inherit;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+}
+
+.cardLink:hover {
+
+    color: inherit;
+
+    text-decoration: none;
+
+    border-color: var(--color-primary);
+
+}
+
+.cardLink .title {
+
+    transition: color var(--transition-fast);
+
+}
+
+.cardLink:hover .title {
+
+    color: var(--color-primary);
+
+}
+
+.cardLink:focus-visible {
+
+    outline: 2px solid var(--color-primary);
+
+    outline-offset: -3px;
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cardLink .title {
+
+        transition: none;
+
+    }
+
+}

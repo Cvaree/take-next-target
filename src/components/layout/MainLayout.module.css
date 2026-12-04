@@ -1,0 +1,30 @@
+
+/* ==============================
+   MAIN LAYOUT
+============================== */
+
+.layout {
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background-color: var(--color-background);
+
+}
+
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+.mainContent {
+
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+}

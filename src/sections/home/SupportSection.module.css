@@ -1,0 +1,520 @@
+
+/* ==============================
+   SUPPORT SECTION
+============================== */
+
+.supportSection {
+
+    position: relative;
+
+    background-color: var(--color-background);
+
+}
+
+
+/* ==============================
+   SUPPORT PANEL
+============================== */
+
+.panel {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: var(--space-xl);
+
+    padding: clamp(1.5rem, 4vw, 4rem);
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background: linear-gradient(
+        135deg,
+        var(--color-surface-light),
+        var(--color-surface)
+    );
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+}
+
+
+/* Decorative accent */
+
+.panel::before {
+
+    content: '';
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 4px;
+
+    background-color: var(--color-primary);
+
+    z-index: 2;
+
+    pointer-events: none;
+
+}
+
+
+/* Background grid */
+
+.panel::after {
+
+    content: '';
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 32px 32px;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+}
+
+
+/* ==============================
+   CONTENT
+============================== */
+
+.content {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: var(--space-md);
+
+    min-width: 0;
+
+    z-index: 1;
+
+}
+
+
+/* ==============================
+   EYEBROW
+============================== */
+
+.eyebrow {
+
+    color: var(--color-primary);
+
+    font-size: var(--font-size-sm);
+
+    font-weight: var(--font-weight-bold);
+
+    letter-spacing: 0.16em;
+
+    text-transform: uppercase;
+
+}
+
+
+/* ==============================
+   TITLE
+============================== */
+
+.title {
+
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-section-title);
+
+    font-weight: var(--font-weight-bold);
+
+    line-height: var(--line-height-tight);
+
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==============================
+   DIVIDER
+============================== */
+
+.divider {
+
+    display: block;
+
+    width: 60px;
+    height: 3px;
+
+    background-color: var(--color-primary);
+
+}
+
+
+/* ==============================
+   DESCRIPTION
+============================== */
+
+.description {
+
+    max-width: 620px;
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-lg);
+
+    line-height: var(--line-height-relaxed);
+
+}
+
+
+/* ==============================
+   ACTIONS
+============================== */
+
+.actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: var(--space-md);
+
+    width: 100%;
+
+    margin-top: var(--space-sm);
+
+}
+
+.patreonIcon {
+
+    width: 20px;
+    height: 20px;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
+
+}
+
+.supportNote {
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-sm);
+
+}
+
+
+/* ==============================
+   DECORATIVE VISUAL
+============================== */
+
+.visual {
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    width: min(100%, 320px);
+
+    aspect-ratio: 1 / 1;
+
+    justify-self: center;
+
+    grid-row: 1;
+
+    pointer-events: none;
+
+    user-select: none;
+
+}
+
+
+/* ==============================
+   BACKGROUND GLOW
+============================== */
+
+.glow {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: radial-gradient(
+
+        circle,
+
+        var(--color-primary) 0%,
+
+        transparent 70%
+
+    );
+
+    opacity: 0.12;
+
+}
+
+
+/* ==============================
+   DECORATIVE RINGS
+============================== */
+
+.outerRing,
+.middleRing,
+.innerRing {
+
+    position: absolute;
+
+    aspect-ratio: 1 / 1;
+
+    border-radius: 50%;
+
+}
+
+.outerRing {
+
+    width: 90%;
+
+    border: 1px solid var(--color-primary);
+
+    opacity: 0.12;
+
+}
+
+.middleRing {
+
+    width: 72%;
+
+    border: 1px dashed var(--color-primary);
+
+    opacity: 0.45;
+
+}
+
+.innerRing {
+
+    width: 54%;
+
+    border: 1px solid var(--color-primary);
+
+    opacity: 0.25;
+
+}
+
+
+/* ==============================
+   LOGO
+============================== */
+
+.logoContainer {
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 70%;
+
+    z-index: 1;
+
+}
+
+.logo {
+
+    width: 100%;
+
+    height: auto;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 0 20px rgba(255, 255, 255, 0.12)
+    );
+
+}
+
+
+/* ==============================
+   DECORATIVE MARKERS
+============================== */
+
+.markerLeft,
+.markerRight {
+
+    position: absolute;
+
+    top: 50%;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background-color: var(--color-primary);
+
+    box-shadow: 0 0 12px var(--color-primary);
+
+    transform: translate(-50%, -50%);
+
+}
+
+.markerLeft {
+
+    left: 14%;
+
+}
+
+.markerRight {
+
+    left: 86%;
+
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 767px) {
+
+    .panel {
+
+        gap: var(--space-lg);
+
+    }
+
+    .visual {
+
+        width: min(100%, 200px);
+
+    }
+
+    .eyebrow {
+
+        font-size: var(--font-size-xs);
+
+    }
+
+    .description {
+
+        font-size: var(--font-size-base);
+
+    }
+
+    .actions {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    .actions > a,
+    .actions > button {
+
+        width: 100%;
+
+        padding-inline: var(--space-md);
+
+        font-size: var(--font-size-base);
+
+    }
+
+}
+
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (min-width: 768px) {
+
+    .panel {
+
+        grid-template-columns:
+            minmax(0, 1.6fr)
+            minmax(0, 1fr);
+
+        gap: var(--space-xl);
+
+    }
+
+    .visual {
+
+        grid-row: auto;
+
+    }
+
+}
+
+
+/* ==============================
+   DESKTOP
+============================== */
+
+@media (min-width: 1024px) {
+
+    .panel {
+
+        grid-template-columns:
+            minmax(0, 1.8fr)
+            minmax(0, 1fr);
+
+        gap: var(--space-2xl);
+
+    }
+
+    .content {
+
+        gap: var(--space-lg);
+
+    }
+
+    .description {
+
+        font-size: var(--font-size-xl);
+
+    }
+
+    .visual {
+
+        width: min(100%, 340px);
+
+    }
+
+}

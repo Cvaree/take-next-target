@@ -1,0 +1,390 @@
+
+/* ==============================
+   POWER-UPS SECTION
+============================== */
+
+.powerUpsSection {
+    background-color: var(--color-surface);
+    border-block: 1px solid var(--color-border);
+}
+
+.inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    min-width: 0;
+}
+
+
+/* ==============================
+   HEADING
+============================== */
+
+.heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+}
+
+.eyebrow {
+    color: var(--color-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.title {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-section-title);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+}
+
+.divider {
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-primary);
+}
+
+.intro {
+    max-width: 700px;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+}
+
+
+/* ==============================
+   SELECTORS
+============================== */
+
+.selectors {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+}
+
+.selector {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-md);
+
+    min-width: 0;
+    min-height: 72px;
+
+    padding: var(--space-md);
+
+    background-color: var(--color-background);
+    color: var(--color-text-secondary);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    font-family: inherit;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.selector svg {
+    flex-shrink: 0;
+}
+
+.selector:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.activeSelector {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    background-color: rgba(245, 166, 35, 0.07);
+}
+
+.selector:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+
+/* ==============================
+   SELECTED POWER-UP PANEL
+============================== */
+
+.panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+
+    overflow: hidden;
+
+    background-color: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: var(--space-lg);
+
+    min-width: 0;
+
+    padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.powerUpTitle {
+    color: var(--color-text-primary);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    text-transform: uppercase;
+}
+
+.description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+}
+
+
+/* ==============================
+   TACTICAL INFORMATION
+============================== */
+
+.tacticalInfo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+
+    padding: var(--space-lg);
+
+    background-color: rgba(245, 166, 35, 0.05);
+
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+}
+
+.tacticalInfo strong {
+    color: var(--color-primary);
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.tacticalInfo p {
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+}
+
+
+/* ==============================
+   POWER-UP VISUAL
+============================== */
+
+.visual {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: min(100%, 320px);
+
+    aspect-ratio: 1 / 1;
+
+    justify-self: center;
+    grid-row: 1;
+
+    margin-top: var(--space-lg);
+
+    background: radial-gradient(
+        circle,
+        rgba(245, 166, 35, 0.09),
+        transparent 70%
+    );
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.outerRing,
+.innerRing {
+    position: absolute;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+}
+
+.outerRing {
+    width: 88%;
+    border: 1px solid var(--color-primary);
+    opacity: 0.15;
+}
+
+.innerRing {
+    width: 68%;
+    border: 1px dashed var(--color-primary);
+    opacity: 0.45;
+}
+
+.activeIcon {
+    width: 34%;
+    height: 34%;
+
+    color: var(--color-primary);
+
+    filter: drop-shadow(
+        0 0 20px rgba(245, 166, 35, 0.22)
+    );
+}
+
+
+/* ==============================
+   DEVELOPMENT PREVIEW
+============================== */
+
+.preview {
+    width: 100%;
+    max-width: 900px;
+
+    margin-inline: auto;
+
+    overflow: hidden;
+
+    background-color: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.preview img {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    object-fit: contain;
+
+    background-color: var(--color-background);
+}
+
+.preview figcaption {
+    padding: var(--space-md);
+
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+
+    text-align: center;
+}
+
+.note {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    text-align: center;
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 767px) {
+
+    .visual {
+        width: min(100%, 200px);
+    }
+
+    .selector {
+        min-height: 60px;
+        font-size: var(--font-size-base);
+    }
+
+    .intro,
+    .description {
+        font-size: var(--font-size-base);
+    }
+
+}
+
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (min-width: 768px) {
+
+    .selectors {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .selector {
+        justify-content: center;
+        text-align: center;
+        flex-wrap: wrap;
+    }
+
+    .panel {
+        grid-template-columns:
+            minmax(0, 1.4fr)
+            minmax(0, 1fr);
+    }
+
+    .visual {
+        grid-row: auto;
+        margin-top: 0;
+    }
+
+}
+
+
+/* ==============================
+   DESKTOP
+============================== */
+
+@media (min-width: 1024px) {
+
+    .inner {
+        gap: var(--space-2xl);
+    }
+
+    .selector {
+        min-height: 84px;
+    }
+
+    .panel {
+        min-height: 360px;
+    }
+
+    .description {
+        font-size: var(--font-size-xl);
+    }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .selector {
+        transition: none;
+    }
+
+}

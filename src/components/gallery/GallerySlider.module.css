@@ -1,0 +1,607 @@
+
+/* ==============================
+   GALLERY
+============================== */
+
+.gallery {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-lg);
+
+    width: 100%;
+    min-width: 0;
+
+}
+
+
+/* ==============================
+   SWIPER
+============================== */
+
+.slider {
+
+    width: 100%;
+    min-width: 0;
+
+    padding-block: var(--space-sm);
+
+}
+
+.slider :global(.swiper-wrapper) {
+
+    align-items: center;
+
+}
+
+.slider :global(.swiper-slide) {
+
+    height: auto;
+
+}
+
+
+/* ==============================
+   GALLERY IMAGE
+============================== */
+
+.slideButton {
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    padding: 0;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    opacity: 0.4;
+
+    transform: scale(0.92);
+
+    transition:
+        opacity var(--transition-slow),
+        transform var(--transition-slow),
+        border-color var(--transition-normal);
+
+}
+
+.slider :global(.swiper-slide-active) .slideButton {
+
+    opacity: 1;
+
+    transform: scale(1);
+
+    border-color: var(--color-primary);
+
+}
+
+.slideButton:focus-visible {
+
+    outline-offset: -4px;
+
+}
+
+.image {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    user-select: none;
+
+    transition: transform 700ms var(--ease-out);
+
+}
+
+
+/* ==============================
+   PREVIEW LABEL
+============================== */
+
+.previewLabel {
+
+    position: absolute;
+
+    top: var(--space-md);
+    left: var(--space-md);
+
+    padding:
+        var(--space-2xs)
+        var(--space-sm);
+
+    background-color: rgba(0, 0, 0, 0.85);
+
+    color: var(--color-primary);
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.08em;
+
+    border-radius: var(--radius-sm);
+
+    opacity: 0;
+
+    transition: opacity var(--transition-normal);
+
+}
+
+.slider :global(.swiper-slide-active) .previewLabel {
+
+    opacity: 1;
+
+}
+
+
+/* ==============================
+   EXPAND IMAGE ICON
+============================== */
+
+.expandIcon {
+
+    position: absolute;
+
+    right: var(--space-md);
+    bottom: var(--space-md);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    background-color: rgba(16, 16, 16, 0.85);
+
+    color: var(--color-text-primary);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    opacity: 0;
+
+    transition:
+        opacity var(--transition-normal),
+        color var(--transition-fast),
+        border-color var(--transition-fast);
+
+}
+
+.slider :global(.swiper-slide-active) .expandIcon {
+
+    opacity: 1;
+
+}
+
+
+/* ==============================
+   HOVER
+============================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .slider :global(.swiper-slide-active)
+    .slideButton:hover .image {
+
+        transform: scale(1.035);
+
+    }
+
+    .slideButton:hover .expandIcon {
+
+        color: var(--color-primary);
+
+        border-color: var(--color-primary);
+
+    }
+
+}
+
+
+/* ==============================
+   IMAGE INFORMATION
+============================== */
+
+.information {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--space-md);
+
+}
+
+.imageTitle {
+
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+
+    color: var(--color-text-primary);
+
+    overflow-wrap: anywhere;
+
+}
+
+.counter {
+
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+
+}
+
+.counter span {
+
+    color: var(--color-primary);
+
+}
+
+
+/* ==============================
+   GALLERY CONTROLS
+============================== */
+
+.controls,
+.lightboxControls {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--space-sm);
+
+}
+
+.controlButton {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    background-color: var(--color-surface);
+
+    color: var(--color-text-primary);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast);
+
+}
+
+.controlButton:not(:disabled):hover {
+
+    background-color: var(--color-surface-light);
+
+    color: var(--color-primary);
+
+    border-color: var(--color-primary);
+
+}
+
+.controlButton:disabled {
+
+    opacity: 0.3;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ==============================
+   PAGINATION
+============================== */
+
+.pagination {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-2xs);
+
+}
+
+.paginationButton {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 24px;
+    min-height: 32px;
+
+    padding-inline: 2px;
+
+    border: none;
+
+    background: transparent;
+
+}
+
+.paginationButton span {
+
+    display: block;
+
+    width: 16px;
+    height: 4px;
+
+    background-color: var(--color-border);
+
+    border-radius: var(--radius-full);
+
+    transition:
+        width var(--transition-normal),
+        background-color var(--transition-normal);
+
+}
+
+.paginationActive span {
+
+    width: 28px;
+
+    background-color: var(--color-primary);
+
+}
+
+.paginationButton:hover span {
+
+    background-color: var(--color-primary);
+
+}
+
+
+/* ==============================
+   LIGHTBOX
+============================== */
+
+.lightbox {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: min(1200px, 94vw);
+
+    max-width: 94vw;
+    max-height: 94dvh;
+
+    margin: auto;
+
+    padding: 0;
+
+    overflow-y: auto;
+
+    background-color: var(--color-background);
+
+    color: var(--color-text-primary);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-lg);
+
+}
+
+.lightbox::backdrop {
+
+    background-color: rgba(0, 0, 0, 0.92);
+
+}
+
+:global(body):has(.lightbox[open]) {
+
+    overflow: hidden;
+
+}
+
+.lightboxInner {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-md);
+
+    padding: var(--space-md);
+
+}
+
+.lightboxHeader {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--space-md);
+
+}
+
+.lightboxTitle {
+
+    font-size: var(--font-size-xl);
+
+    overflow-wrap: anywhere;
+
+}
+
+.lightboxImage {
+
+    display: block;
+
+    width: 100%;
+
+    max-height: 70dvh;
+
+    object-fit: contain;
+
+    background-color: var(--color-black);
+
+    border-radius: var(--radius-sm);
+
+}
+
+
+/* ==============================
+   EMPTY STATE
+============================== */
+
+.emptyState {
+
+    padding-block: var(--space-2xl);
+
+    color: var(--color-text-secondary);
+
+    text-align: center;
+
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 767px) {
+
+    .previewLabel {
+
+        top: var(--space-xs);
+        left: var(--space-xs);
+
+        font-size: 0.625rem;
+
+    }
+
+    .expandIcon {
+
+        right: var(--space-xs);
+        bottom: var(--space-xs);
+
+        width: 36px;
+        height: 36px;
+
+    }
+
+    .expandIcon svg {
+
+        width: 18px;
+        height: 18px;
+
+    }
+
+    .imageTitle {
+
+        font-size: var(--font-size-lg);
+
+    }
+
+    .lightboxTitle {
+
+        font-size: var(--font-size-lg);
+
+    }
+
+}
+
+
+/* ==============================
+   DESKTOP
+============================== */
+
+@media (min-width: 1024px) {
+
+    .gallery {
+
+        gap: var(--space-xl);
+
+    }
+
+    .imageTitle {
+
+        font-size: var(--font-size-2xl);
+
+    }
+
+    .controlButton {
+
+        width: 48px;
+        height: 48px;
+
+    }
+
+    .lightboxInner {
+
+        padding: var(--space-lg);
+
+    }
+
+    .lightboxTitle {
+
+        font-size: var(--font-size-2xl);
+
+    }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .slideButton,
+    .image,
+    .expandIcon,
+    .previewLabel,
+    .controlButton,
+    .paginationButton span {
+
+        transition: none;
+
+    }
+
+    .slider :global(.swiper-slide-active)
+    .slideButton:hover .image {
+
+        transform: none;
+
+    }
+
+}

@@ -1,0 +1,288 @@
+
+import { useState } from 'react';
+
+import {
+    motion as Motion,
+    useReducedMotion
+} from 'motion/react';
+
+import {
+    Zap,
+    Timer,
+    Move
+} from 'lucide-react';
+
+import { powerUps } from '../../data/aboutGame';
+
+import styles from './PowerUpsSection.module.css';
+
+
+const powerUpIcons = {
+
+    speed: Zap,
+
+    cooldown: Timer,
+
+    teleportation: Move
+
+};
+
+
+export default function PowerUpsSection() {
+
+    const [activePowerUp, setActivePowerUp] =
+        useState(powerUps[0].id);
+
+    const shouldReduceMotion = useReducedMotion();
+
+
+    const selectedPowerUp = powerUps.find(
+        powerUp => powerUp.id === activePowerUp
+    ) ?? powerUps[0];
+
+
+    const ActiveIcon = powerUpIcons[selectedPowerUp.id];
+
+
+    return (
+
+        <section
+
+            className={`section ${styles.powerUpsSection}`}
+
+            aria-labelledby="powerups-title"
+
+        >
+
+            <div className={`container ${styles.inner}`}>
+
+                {/* Section heading */}
+
+                <div className={styles.heading}>
+
+                    <span className={styles.eyebrow}>
+                        Turn the tide
+                    </span>
+
+                    <h2 id="powerups-title"
+                        className={styles.title}
+                    >
+                        Power-ups
+                    </h2>
+
+                    <span
+                        className={styles.divider}
+                        aria-hidden="true"
+                    />
+
+                    <p className={styles.intro}>
+
+                        Discover the temporary advantages
+                        that can influence your decisions
+                        throughout the match.
+
+                    </p>
+
+                </div>
+
+
+                {/* Power-up selectors */}
+
+                <div
+
+                    className={styles.selectors}
+
+                    role="group"
+
+                    aria-label="Select a power-up"
+
+                >
+
+                    {powerUps.map(powerUp => {
+
+                        const Icon = powerUpIcons[powerUp.id];
+
+                        const isActive =
+                            activePowerUp === powerUp.id;
+
+
+                        return (
+
+                            <button
+
+                                key={powerUp.id}
+
+                                type="button"
+
+                                className={[
+                                    styles.selector,
+
+                                    isActive
+                                        ? styles.activeSelector
+                                        : ''
+
+                                ].filter(Boolean).join(' ')}
+
+                                aria-pressed={isActive}
+
+                                onClick={() => {
+                                    setActivePowerUp(powerUp.id);
+                                }}
+
+                            >
+
+                                <Icon
+                                    size={26}
+                                    aria-hidden="true"
+                                />
+
+                                <span>
+                                    {powerUp.title}
+                                </span>
+
+                            </button>
+
+                        );
+
+                    })}
+
+                </div>
+
+
+                {/* Selected power-up */}
+
+                <Motion.div
+
+                    key={selectedPowerUp.id}
+
+                    className={styles.panel}
+
+                    initial={
+                        shouldReduceMotion
+                            ? false
+                            : { opacity: 0, y: 8 }
+                    }
+
+                    animate={{
+                        opacity: 1,
+                        y: 0
+                    }}
+
+                    transition={{
+                        duration: shouldReduceMotion
+                            ? 0
+                            : 0.3
+                    }}
+
+                >
+
+                    <div
+
+                        className={styles.content}
+
+                        aria-live="polite"
+
+                    >
+
+                        <span className={styles.eyebrow}>
+
+                            {selectedPowerUp.category}
+
+                        </span>
+
+
+                        <h3 className={styles.powerUpTitle}>
+
+                            {selectedPowerUp.title}
+
+                        </h3>
+
+
+                        <p className={styles.description}>
+
+                            {selectedPowerUp.description}
+
+                        </p>
+
+
+                        <div className={styles.tacticalInfo}>
+
+                            <strong>
+                                Tactical Use
+                            </strong>
+
+                            <p>
+                                {selectedPowerUp.tacticalUse}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    {/* Decorative visual */}
+
+                    <div
+
+                        className={styles.visual}
+
+                        aria-hidden="true"
+
+                    >
+
+                        <div className={styles.outerRing} />
+
+                        <div className={styles.innerRing} />
+
+                        <ActiveIcon
+
+                            className={styles.activeIcon}
+
+                            strokeWidth={1.4}
+
+                        />
+
+                    </div>
+
+                </Motion.div>
+
+
+                {/* Actual development preview */}
+
+                <figure className={styles.preview}>
+
+                    <img
+
+                        src="/assets/images/powerups.png"
+
+                        alt="Early gameplay preview showing a green movement power-up"
+
+                        loading="lazy"
+
+                        decoding="async"
+
+                    />
+
+                    <figcaption>
+
+                        Early power-up development preview
+
+                    </figcaption>
+
+                </figure>
+
+
+                <p className={styles.note}>
+
+                    Power-up mechanics and visual materials
+                    are subject to change during development.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    );
+
+}

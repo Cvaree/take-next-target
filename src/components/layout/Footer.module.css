@@ -1,0 +1,378 @@
+
+/* ==============================
+   FOOTER
+============================== */
+
+.footer {
+
+    width: 100%;
+    flex-shrink: 0;
+
+    background-color: var(--color-surface);
+
+    border-top: 1px solid var(--color-border);
+
+    padding-block: var(--space-2xl);
+
+}
+
+.footerInner {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: center;
+    justify-items: center;
+
+    gap: var(--space-xl);
+
+    text-align: center;
+
+}
+
+
+/* ==============================
+   FOOTER LOGO
+============================== */
+
+.footerLogo {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+
+}
+
+.footerLogo img {
+
+    width: 90px;
+    height: auto;
+
+    object-fit: contain;
+
+    transition: transform var(--transition-normal);
+
+}
+
+.footerLogo:hover img {
+
+    transform: scale(1.05);
+
+}
+
+
+/* ==============================
+   FOOTER MIDDLE SECTION
+============================== */
+
+.footerMiddle {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-lg);
+
+    min-width: 0;
+    width: 100%;
+
+}
+
+.footerMenu {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-sm) var(--space-lg);
+
+    list-style: none;
+
+}
+
+.footerLink {
+
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 44px;
+
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+
+    transition: color var(--transition-fast);
+
+}
+
+.footerLink:hover,
+.footerLink.active {
+
+    color: var(--color-primary);
+
+}
+
+
+/* ==============================
+   FOOTER INFORMATION
+============================== */
+
+.footerInformation {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-xs);
+
+}
+
+.gameStatus {
+
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+
+    color: var(--color-text-secondary);
+
+}
+
+.footerDescription {
+
+    font-size: var(--font-size-sm);
+
+    color: var(--color-text-muted);
+
+}
+
+
+/* ==============================
+   SOCIAL MEDIA
+============================== */
+
+.socialMedia {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: var(--space-md);
+
+}
+
+.socialTitle {
+
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+
+    color: var(--color-text-primary);
+
+}
+
+.socialIcons {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: var(--space-sm);
+
+    list-style: none;
+
+}
+
+.socialLink,
+.socialUnavailable {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    background-color: var(--color-surface-light);
+
+}
+
+.socialLink {
+
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+
+}
+
+.socialLink img,
+.socialUnavailable img {
+
+    width: 20px;
+    height: 20px;
+
+    object-fit: contain;
+
+}
+
+.socialLink:hover {
+
+    background-color: var(--color-background);
+
+    border-color: var(--color-primary);
+
+    transform: translateY(-3px);
+
+}
+
+.socialUnavailable {
+
+    opacity: 0.55;
+
+}
+
+.socialNote {
+
+    font-size: var(--font-size-sm);
+
+    color: var(--color-text-muted);
+
+}
+
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (min-width: 768px) {
+
+    .footerInner {
+
+        grid-template-columns:
+            100px minmax(0, 1fr);
+
+        justify-items: start;
+
+        text-align: left;
+
+        gap: var(--space-xl);
+
+    }
+
+    .footerMenu {
+
+        justify-content: flex-start;
+
+    }
+
+    .socialMedia {
+
+        grid-column: 2;
+
+        align-items: flex-start;
+
+    }
+
+    .socialIcons {
+
+        justify-content: flex-start;
+
+    }
+
+}
+
+
+/* ==============================
+   DESKTOP
+============================== */
+
+@media (min-width: 1024px) {
+
+    .footerInner {
+
+        grid-template-columns:
+            120px minmax(0, 1fr) auto;
+
+        gap: var(--space-xl);
+
+    }
+
+    .footerLogo img {
+
+        width: 110px;
+
+    }
+
+    .socialMedia {
+
+        grid-column: auto;
+
+    }
+
+}
+
+
+/* ==============================
+   LARGE DESKTOP
+============================== */
+
+@media (min-width: 1440px) {
+
+    .footerInner {
+
+        gap: var(--space-3xl);
+
+    }
+
+    .footerLogo img {
+
+        width: 120px;
+
+    }
+
+    .footerMenu {
+
+        gap: var(--space-md) var(--space-xl);
+
+    }
+
+    .footerLink {
+
+        font-size: var(--font-size-xl);
+
+    }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .footerLogo img,
+    .footerLink,
+    .socialLink {
+
+        transition: none;
+
+    }
+
+    .footerLogo:hover img,
+    .socialLink:hover {
+
+        transform: none;
+
+    }
+
+}

@@ -1,0 +1,312 @@
+
+/* ==============================
+   HEADER
+============================== */
+
+.header {
+    position: relative;
+    z-index: var(--z-header);
+
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.headerInner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: var(--header-height);
+    gap: var(--space-xl);
+}
+
+
+/* ==============================
+   LOGO
+============================== */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo img {
+    height: 52px;
+    width: auto;
+    object-fit: contain;
+}
+
+
+/* ==============================
+   NAVIGATION - MOBILE
+============================== */
+
+.navigation {
+    display: none;
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    flex-direction: column;
+    gap: var(--space-lg);
+
+    padding: var(--space-lg)
+             var(--container-padding);
+
+    background-color: var(--color-surface);
+
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+}
+
+.navigationOpen {
+    display: flex;
+}
+
+.navList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+
+    list-style: none;
+}
+
+.navLink,
+.dropdownButton {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    padding: var(--space-sm) var(--space-md);
+
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+
+    border-radius: var(--radius-sm);
+
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.navLink:hover,
+.dropdownButton:hover {
+    color: var(--color-primary);
+    background-color: var(--color-surface-light);
+}
+
+.active {
+    color: var(--color-primary);
+}
+
+
+/* ==============================
+   MOBILE MENU BUTTON
+============================== */
+
+.menuToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    background: transparent;
+    color: var(--color-text-primary);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+
+/* ==============================
+   ABOUT US DROPDOWN
+============================== */
+
+.dropdown {
+    position: relative;
+}
+
+.dropdownButton {
+    justify-content: space-between;
+    gap: var(--space-xs);
+
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+}
+
+.chevron,
+.chevronOpen {
+    flex-shrink: 0;
+
+    transition: transform var(--transition-normal);
+}
+
+.chevronOpen {
+    transform: rotate(180deg);
+}
+
+.dropdownMenu {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-2xs);
+    list-style: none;
+
+    padding: var(--space-xs);
+
+    background-color: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.dropdownMenu .navLink {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+
+/* ==============================
+   WISHLIST BUTTON
+============================== */
+
+/* ==============================
+   WISHLIST BUTTON
+============================== */
+
+.wishlistButton {
+
+    width: 100%;
+
+    white-space: nowrap;
+
+}
+
+@media (min-width: 1024px) {
+
+    .wishlistButton {
+
+        width: auto;
+
+        flex-shrink: 0;
+
+    }
+
+}
+
+
+/* ==============================
+   DESKTOP NAVIGATION
+============================== */
+
+@media (min-width: 1024px) {
+
+    .logo img {
+        height: 60px;
+    }
+
+    .menuToggle {
+        display: none;
+    }
+
+    .navigation {
+        position: static;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+
+        flex: 1;
+
+        padding: 0;
+        gap: var(--space-lg);
+
+        max-height: none;
+        overflow: visible;
+
+        background: transparent;
+
+        border: none;
+        box-shadow: none;
+    }
+
+    .navList {
+        flex-direction: row;
+        align-items: center;
+
+        gap: var(--space-xs);
+    }
+
+    .navLink,
+    .dropdownButton {
+        width: auto;
+        white-space: nowrap;
+    }
+
+    .dropdownMenu {
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        min-width: 220px;
+
+        background-color: var(--color-surface);
+
+        box-shadow: var(--shadow-lg);
+        z-index: var(--z-dropdown);
+    }
+
+    .dropdownMenu .navLink {
+        width: 100%;
+    }
+
+}
+
+
+/* ==============================
+   LARGE DESKTOP
+============================== */
+
+@media (min-width: 1440px) {
+
+    .navList {
+        gap: var(--space-md);
+    }
+
+    .navLink,
+    .dropdownButton {
+        font-size: var(--font-size-2xl);
+    }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navLink,
+    .dropdownButton,
+    .chevron,
+    .chevronOpen {
+        transition: none;
+    }
+
+}
