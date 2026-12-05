@@ -29,7 +29,7 @@ export const champions = [
         biography: null,
 
         media: {
-            portrait: null,
+            portrait: '/assets/images/gameplay.png',
             hero: null,
             thumbnail: null
         },

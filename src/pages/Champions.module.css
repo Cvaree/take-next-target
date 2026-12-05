@@ -1,0 +1,297 @@
+
+/* ==============================
+   SECTION LAYOUT
+============================== */
+
+.rosterSection {
+    background-color: var(--color-background);
+}
+
+.inner {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-xl);
+    min-width: 0;
+}
+
+
+/* ==============================
+   SECTION HEADING
+============================== */
+
+.heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: var(--space-sm);
+
+    margin-bottom: var(--space-md);
+}
+
+.eyebrow {
+    color: var(--color-primary);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.14em;
+
+    text-transform: uppercase;
+}
+
+.sectionTitle {
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-section-title);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+.divider {
+    display: block;
+
+    width: 60px;
+    height: 3px;
+
+    background-color: var(--color-primary);
+}
+
+.intro {
+    max-width: 850px;
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+}
+
+
+/* ==============================
+   RESULT COUNTER
+============================== */
+
+.resultsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: var(--space-md);
+
+    padding-bottom: var(--space-md);
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.resultCount {
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.resultCount strong {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-bold);
+}
+
+
+/* ==============================
+   CHAMPIONS GRID
+============================== */
+
+.rosterGrid {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: var(--space-lg);
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+.rosterItem {
+    min-width: 0;
+}
+
+
+/* ==============================
+   EMPTY STATE
+============================== */
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-lg);
+
+    min-height: 360px;
+
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(245, 166, 35, 0.035),
+            transparent 65%
+        ),
+        var(--color-surface);
+
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+
+    text-align: center;
+}
+
+.emptyState > svg {
+    color: var(--color-text-muted);
+}
+
+.emptyTitle {
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+
+    text-transform: uppercase;
+}
+
+.emptyDescription {
+    max-width: 500px;
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+}
+
+
+/* ==============================
+   DEVELOPMENT NOTE
+============================== */
+
+.developmentNote {
+    display: flex;
+    align-items: flex-start;
+
+    gap: var(--space-md);
+
+    margin-top: var(--space-sm);
+    padding: var(--space-lg);
+
+    background-color: rgba(245, 166, 35, 0.035);
+
+    border: 1px solid rgba(245, 166, 35, 0.12);
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+}
+
+.noteDot {
+    width: 8px;
+    height: 8px;
+
+    margin-top: 7px;
+
+    flex-shrink: 0;
+
+    background-color: var(--color-primary);
+    border-radius: 50%;
+}
+
+.developmentNote p {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 599px) {
+
+    .inner {
+        gap: var(--space-lg);
+    }
+
+    .eyebrow {
+        font-size: var(--font-size-xs);
+    }
+
+    .intro {
+        font-size: var(--font-size-base);
+    }
+
+    .rosterGrid {
+        gap: var(--space-md);
+    }
+
+    .emptyState {
+        min-height: 280px;
+    }
+
+    .developmentNote {
+        padding: var(--space-md);
+    }
+}
+
+
+/* ==============================
+   LARGE MOBILE / SMALL TABLET
+============================== */
+
+@media (min-width: 600px) {
+
+    .rosterGrid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ==============================
+   TABLET / SMALL DESKTOP
+============================== */
+
+@media (min-width: 900px) {
+
+    .rosterGrid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* ==============================
+   DESKTOP
+============================== */
+
+@media (min-width: 1200px) {
+
+    .inner {
+        gap: var(--space-2xl);
+    }
+
+    .rosterGrid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+        gap: var(--space-xl);
+    }
+
+    .intro {
+        font-size: var(--font-size-xl);
+    }
+}

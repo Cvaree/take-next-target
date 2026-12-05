@@ -78,6 +78,11 @@ function App() {
                     element={<NotFound />}
                 />
 
+                <Route 
+                    path="champions" 
+                    element={<Champions />} 
+                />
+
             </Route>
 
         </Routes>

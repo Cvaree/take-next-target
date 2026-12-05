@@ -1,0 +1,229 @@
+
+.filters {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-md);
+
+    padding: var(--space-lg);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.toolbar {
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+    gap: var(--space-lg);
+}
+
+
+/* ROLE FILTERS */
+
+.roleFilters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: var(--space-sm);
+}
+
+.filterButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: var(--space-sm) var(--space-lg);
+
+    color: var(--color-text-secondary);
+    background-color: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+
+    text-transform: uppercase;
+    cursor: pointer;
+
+    transition:
+        color 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+.filterButton:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.activeFilter {
+    color: var(--color-primary);
+
+    background-color: rgba(245, 166, 35, 0.08);
+    border-color: var(--color-primary);
+}
+
+
+/* SEARCH FIELD */
+
+.searchBox {
+    display: flex;
+    align-items: center;
+
+    gap: var(--space-sm);
+
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    padding-inline: var(--space-md);
+
+    background-color: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    transition: border-color 180ms ease;
+}
+
+.searchBox:focus-within {
+    border-color: var(--color-primary);
+    outline: 2px solid rgba(245, 166, 35, 0.15);
+}
+
+.searchIcon {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+}
+
+.searchInput {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+
+    padding-block: var(--space-sm);
+
+    color: var(--color-text-primary);
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.searchInput::placeholder {
+    color: var(--color-text-muted);
+}
+
+
+/* CLEAR BUTTON */
+
+.clearButton {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    color: var(--color-text-muted);
+    background: transparent;
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    cursor: pointer;
+}
+
+.clearButton:hover {
+    color: var(--color-primary);
+}
+
+
+/* RESET FILTERS */
+
+.resetButton {
+    display: inline-flex;
+    align-items: center;
+
+    align-self: flex-start;
+
+    gap: var(--space-sm);
+    min-height: 36px;
+
+    color: var(--color-text-secondary);
+    background: transparent;
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+
+    cursor: pointer;
+}
+
+.resetButton:hover {
+    color: var(--color-primary);
+}
+
+.filterButton:focus-visible,
+.clearButton:focus-visible,
+.resetButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+
+/* TABLET */
+
+@media (min-width: 768px) {
+    .toolbar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .searchBox {
+        max-width: 340px;
+        margin-left: auto;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+    .filters {
+        padding: var(--space-md);
+    }
+
+    .filterButton {
+        padding-inline: var(--space-md);
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .filterButton,
+    .searchBox {
+        transition: none;
+    }
+}
