@@ -1,11 +1,12 @@
 
 import { useState } from 'react';
 import { UserRound, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router';
 
 import styles from './ChampionCard.module.css';
 
 
-export default function ChampionCard({ champion, position }) {
+export default function ChampionCard({ champion, position, rosterSearch = '' }) {
 
     const portrait = champion.media?.portrait;
 
@@ -16,7 +17,13 @@ export default function ChampionCard({ champion, position }) {
     );
 
     return (
-        <article className={styles.card}>
+        <Link
+            to={{
+                pathname: `/champions/${champion.slug}`,
+                search: rosterSearch
+            }}
+            className={styles.card}
+        >
 
             {/* CHARACTER PORTRAIT */}
 
@@ -122,7 +129,7 @@ export default function ChampionCard({ champion, position }) {
                 <div className={styles.cardFooter}>
 
                     <span className={styles.profileLabel}>
-                        Profile Coming Soon
+                        View Champion
                     </span>
 
                     <ArrowUpRight
@@ -134,7 +141,7 @@ export default function ChampionCard({ champion, position }) {
 
             </div>
 
-        </article>
+        </Link>
     );
 
 }

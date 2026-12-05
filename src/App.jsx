@@ -14,6 +14,7 @@ import ContactUs from './pages/ContactUs';
 import ServiceStatus from './pages/ServiceStatus';
 import NotFound from './pages/NotFound';
 import NewsArticle from './pages/NewsArticle';
+import ChampionDetails from './pages/ChampionDetails';
 
 function App() {
 
@@ -46,6 +47,11 @@ function App() {
                 <Route
                     path="champions"
                     element={<Champions />}
+                />
+
+                <Route
+                    path="champions/:slug"
+                    element={<ChampionDetails />}
                 />
 
                 <Route

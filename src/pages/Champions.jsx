@@ -50,6 +50,8 @@ export default function Champions() {
 
     const [searchParams, setSearchParams] = useSearchParams();
 
+    const rosterSearch = searchParams.toString();
+
     const shouldReduceMotion = useReducedMotion();
 
 
@@ -267,6 +269,7 @@ export default function Champions() {
                                         <ChampionCard
                                             champion={champion}
                                             position={position}
+                                            rosterSearch={rosterSearch ? `?${rosterSearch}` : ''}
                                         />
 
                                     </Motion.li>

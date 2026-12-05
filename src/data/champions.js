@@ -20,18 +20,18 @@ export const champions = [
         slug: 'electrical',
         name: 'Electrical',
 
-        role: null,
-        playstyle: null,
+        role: "Test Role",
+        playstyle: 'Temporary playstyle information for layout testing.',
 
         description:
             'An early character concept featuring thunder-based abilities.',
 
-        biography: null,
+        biography: 'Temporary character background for testing.',
 
         media: {
             portrait: '/assets/images/gameplay.png',
-            hero: null,
-            thumbnail: null
+            hero: '/assets/champions/non-existing-image.webp',
+            thumbnail: '/assets/images/gameplay.png'
         },
 
         abilities: [
