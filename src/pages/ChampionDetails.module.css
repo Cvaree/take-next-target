@@ -32,12 +32,6 @@
     line-height: var(--line-height-relaxed);
 }
 
-.note {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
-    line-height: var(--line-height-relaxed);
-}
-
 .divider {
     display: block;
     width: 70px;
@@ -331,47 +325,6 @@
     border-radius: var(--radius-md);
 }
 
-.abilityList {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
-}
-
-.abilityCard {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: var(--space-lg);
-
-    padding: clamp(1.25rem, 4vw, 2.5rem);
-
-    background-color: var(--color-surface);
-
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-}
-
-.abilityIcon {
-    display: grid;
-    place-items: center;
-
-    width: 72px;
-    height: 72px;
-
-    color: var(--color-primary);
-    background-color: rgba(245, 166, 35, 0.07);
-
-    border: 1px solid rgba(245, 166, 35, 0.25);
-    border-radius: var(--radius-md);
-}
-
-.abilityContent {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    min-width: 0;
-}
-
 .developmentNote {
     padding: var(--space-lg);
 
@@ -447,16 +400,6 @@
     .heroArtwork {
         min-height: 260px;
         max-height: 420px;
-    }
-
-    .abilityCard {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-md);
-    }
-
-    .abilityIcon {
-        width: 56px;
-        height: 56px;
     }
 
     .infoCard {

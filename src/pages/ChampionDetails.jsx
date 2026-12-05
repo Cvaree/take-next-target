@@ -1,18 +1,18 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useParams, useLocation, Link } from 'react-router';
+import AbilitySelector from '../components/champions/AbilitySelector';
 
 import {
     ArrowLeft,
     UserRound,
-    UserRoundX,
-    Zap
+    UserRoundX
 } from 'lucide-react';
 
 import Button from '../components/ui/Button';
 import ChampionNavigation from '../components/champions/ChampionNavigation';
 
-import { champions, abilityTypes } from '../data/champions';
+import { champions } from '../data/champions';
 
 import styles from './ChampionDetails.module.css';
 
@@ -281,24 +281,24 @@ export default function ChampionDetails() {
             )}
 
 
-            {/* STATIC ABILITY PREVIEW */}
+            {/* INTERACTIVE ABILITIES */}
 
             <section
                 className={`section ${styles.abilitiesSection}`}
-                aria-labelledby="ability-preview-title"
+                aria-labelledby="champion-abilities-title"
             >
                 <div className={`container ${styles.inner}`}>
 
                     <div className={styles.heading}>
                         <span className={styles.eyebrow}>
-                            Character mechanics
+                            Master your champion
                         </span>
 
                         <h2
-                            id="ability-preview-title"
+                            id="champion-abilities-title"
                             className={styles.sectionTitle}
                         >
-                            Ability Preview
+                            Abilities
                         </h2>
 
                         <span
@@ -307,64 +307,10 @@ export default function ChampionDetails() {
                         />
                     </div>
 
-                    {champion.abilities.length > 0 ? (
-                        <div className={styles.abilityList}>
-                            {champion.abilities.map(ability => {
-                                const abilityType = abilityTypes.find(
-                                    type => type.id === ability.type
-                                );
-
-                                return (
-                                    <article
-                                        key={ability.id}
-                                        className={styles.abilityCard}
-                                    >
-                                        <div
-                                            className={styles.abilityIcon}
-                                            aria-hidden="true"
-                                        >
-                                            <Zap size={32} />
-                                        </div>
-
-                                        <div className={styles.abilityContent}>
-                                            <span className={styles.eyebrow}>
-                                                {abilityType?.label
-                                                    ?? 'Type Unconfirmed'}
-                                            </span>
-
-                                            <h3 className={styles.cardTitle}>
-                                                {ability.name
-                                                    ?? 'Ability Preview'}
-                                            </h3>
-
-                                            <p className={styles.description}>
-                                                {ability.description}
-                                            </p>
-
-                                            {ability.isPreview && (
-                                                <p className={styles.note}>
-                                                    Final ability details
-                                                    are subject to
-                                                    confirmation.
-                                                </p>
-                                            )}
-                                        </div>
-                                    </article>
-                                );
-                            })}
-                        </div>
-                    ) : (
-                        <div className={styles.infoCard}>
-                            <h3 className={styles.cardTitle}>
-                                Ability Details Coming Soon
-                            </h3>
-
-                            <p className={styles.description}>
-                                Additional ability information
-                                will appear here when available.
-                            </p>
-                        </div>
-                    )}
+                    <AbilitySelector
+                        key={champion.id}
+                        abilities={champion.abilities}
+                    />
 
                     {champion.isPreview && (
                         <p className={styles.developmentNote}>
@@ -386,6 +332,7 @@ export default function ChampionDetails() {
 
                 </div>
             </section>
+
         </>
     );
 }

@@ -52,7 +52,46 @@ export const champions = [
                 video: null,
 
                 isPreview: true
+            },
+
+
+            {
+                id: 'test-passive-01',
+                type: 'passive',
+                name: 'Test Passive Ability',
+
+                description:
+                    'Temporary entry for testing ability rendering.',
+
+                cooldownSeconds: 0,
+                durationSeconds: 5,
+                rangeMeters: 10,
+
+                icon: null,
+                image: '/assets/images/gameplay.png',
+                video: null,
+
+                isPreview: true
+            },
+            {
+                id: 'test-passive-02',
+                type: 'invalid-type',
+                name: 'Second Test Ability',
+
+                description:
+                    'Temporary entry for testing multiple abilities.',
+
+                cooldownSeconds: null,
+                durationSeconds: null,
+                rangeMeters: null,
+
+                icon: '/assets/champions/invalid-icon.webp',
+                image: '/assets/images/gameplay.png',
+                video: '/assets/champions/invalid-video.mp4',
+
+                isPreview: true
             }
+
         ],
 
         isPreview: true
