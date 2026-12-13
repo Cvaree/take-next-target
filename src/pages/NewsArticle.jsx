@@ -12,7 +12,7 @@ import {
 import Button from '../components/ui/Button';
 import NewsCard from '../components/news/NewsCard';
 
-import { news } from '../data/news';
+import { news, getNewsImageLabel  } from '../data/news';
 import { patchNotes } from '../data/patchNotes';
 
 import styles from './NewsArticle.module.css';
@@ -162,7 +162,7 @@ export default function NewsArticle() {
 
 
     const formattedDate = formatDate(date);
-
+    const imageLabel = getNewsImageLabel(article);
 
     // Related articles
 
@@ -273,7 +273,6 @@ export default function NewsArticle() {
                     {/* Article cover */}
 
                     <figure className={styles.cover}>
-
                         <img
                             src={image}
                             alt=""
@@ -281,20 +280,13 @@ export default function NewsArticle() {
                             className={styles.coverImage}
                         />
 
-
-                        {isPlaceholder && (
-
-                            <figcaption
-                                className={styles.previewLabel}
-                            >
-
-                                Development Preview
-
+                        {imageLabel && (
+                            <figcaption className={styles.previewLabel}>
+                                {imageLabel}
                             </figcaption>
-
                         )}
-
                     </figure>
+
 
 
                     {/* Article content */}

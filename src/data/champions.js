@@ -19,19 +19,23 @@ export const champions = [
         id: 'electrical',
         slug: 'electrical',
         name: 'Electrical',
+        theme: {
+            accentRgb: '57 142 245'
+        },
 
-        role: "Test Role",
-        playstyle: 'Temporary playstyle information for layout testing.',
+        role: null,
+        playstyle: null,
 
         description:
-            'An early character concept featuring thunder-based abilities.',
+            'A champion concept centered around thunder-based abilities and the disruption of nearby players.',
 
-        biography: 'Temporary character background for testing.',
+        biography: null,
 
         media: {
-            portrait: '/assets/images/gameplay.png',
-            hero: '/assets/champions/non-existing-image.webp',
-            thumbnail: '/assets/images/gameplay.png'
+            portrait: '/assets/artwork/champions/electrical/electrical-portrait.png',
+            hero: '/assets/artwork/champions/electrical/electrical-hero.png',
+            thumbnail: '/assets/artwork/champions/electrical/electrical-thumbnail.png',
+            imageType: 'concept'
         },
 
         abilities: [
@@ -48,50 +52,12 @@ export const champions = [
                 rangeMeters: null,
 
                 icon: null,
-                image: null,
+                image: '/assets/artwork/gameplay/electrical-ability-preview.png',
+                imageType: 'concept',
                 video: null,
-
-                isPreview: true
-            },
-
-
-            {
-                id: 'test-passive-01',
-                type: 'passive',
-                name: 'Test Passive Ability',
-
-                description:
-                    'Temporary entry for testing ability rendering.',
-
-                cooldownSeconds: 0,
-                durationSeconds: 5,
-                rangeMeters: 10,
-
-                icon: null,
-                image: '/assets/images/gameplay.png',
-                video: null,
-
-                isPreview: true
-            },
-            {
-                id: 'test-passive-02',
-                type: 'invalid-type',
-                name: 'Second Test Ability',
-
-                description:
-                    'Temporary entry for testing multiple abilities.',
-
-                cooldownSeconds: null,
-                durationSeconds: null,
-                rangeMeters: null,
-
-                icon: '/assets/champions/invalid-icon.webp',
-                image: '/assets/images/gameplay.png',
-                video: '/assets/champions/invalid-video.mp4',
 
                 isPreview: true
             }
-
         ],
 
         isPreview: true
@@ -101,19 +67,23 @@ export const champions = [
         id: 'witch',
         slug: 'witch',
         name: 'Witch',
+        theme: {
+            accentRgb: '164 59 197'
+        },
 
         role: null,
         playstyle: null,
 
         description:
-            'An early character concept featuring hypnosis-based abilities.',
+             'A champion concept built around hypnosis-based abilities that interfere with other players’ control.',
 
         biography: null,
 
         media: {
-            portrait: null,
-            hero: null,
-            thumbnail: null
+            portrait: '/assets/artwork/champions/witch/witch-portrait.png',
+            hero: '/assets/artwork/champions/witch/witch-hero.png',
+            thumbnail: '/assets/artwork/champions/witch/witch-thumbnail.png',
+            imageType: 'concept'
         },
 
         abilities: [
@@ -130,7 +100,8 @@ export const champions = [
                 rangeMeters: null,
 
                 icon: null,
-                image: null,
+                image: '/assets/artwork/gameplay/witch-ability-preview.png',
+                imageType: 'concept',
                 video: null,
 
                 isPreview: true
@@ -144,19 +115,23 @@ export const champions = [
         id: 'zoo',
         slug: 'zoo',
         name: 'Zoo',
+        theme: {
+            accentRgb: '82 157 145'
+        },
 
         role: null,
         playstyle: null,
 
         description:
-            'An early character concept featuring a movement-enhancing ability.',
+            'A mobility-focused champion concept featuring horse-assisted movement and increased movement speed.',
 
         biography: null,
 
         media: {
-            portrait: null,
-            hero: null,
-            thumbnail: null
+            portrait: '/assets/artwork/champions/zoo/zoo-portrait.png',
+            hero: '/assets/artwork/champions/zoo/zoo-hero.png',
+            thumbnail: '/assets/artwork/champions/zoo/zoo-thumbnail.png',
+            imageType: 'concept'
         },
 
         abilities: [
@@ -173,7 +148,8 @@ export const champions = [
                 rangeMeters: null,
 
                 icon: null,
-                image: null,
+                image: '/assets/artwork/gameplay/zoo-ability-preview.png',
+                imageType: 'concept',
                 video: null,
 
                 isPreview: true
@@ -187,19 +163,23 @@ export const champions = [
         id: 'scientist',
         slug: 'scientist',
         name: 'Scientist',
+        theme: {
+            accentRgb: '245 179 35'
+        },
 
         role: null,
         playstyle: null,
 
         description:
-            'An early character concept featuring ability-disabling mechanics.',
+            'A champion concept focused on disrupting nearby players by disabling their tactical and ultimate abilities.',
 
         biography: null,
 
         media: {
-            portrait: null,
-            hero: null,
-            thumbnail: null
+            portrait: '/assets/artwork/champions/scientist/scientist-portrait.png',
+            hero: '/assets/artwork/champions/scientist/scientist-hero.png',
+            thumbnail: '/assets/artwork/champions/scientist/scientist-thumbnail.png',
+            imageType: 'concept'
         },
 
         abilities: [
@@ -216,7 +196,8 @@ export const champions = [
                 rangeMeters: null,
 
                 icon: null,
-                image: null,
+                image: '/assets/artwork/gameplay/scientist-ability-preview.png',
+                imageType: 'concept',
                 video: null,
 
                 isPreview: true

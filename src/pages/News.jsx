@@ -11,7 +11,7 @@ import PageBanner from '../components/ui/PageBanner';
 import Button from '../components/ui/Button';
 import NewsCard from '../components/news/NewsCard';
 
-import { news } from '../data/news';
+import { news, getNewsImageLabel } from '../data/news';
 import { patchNotes } from '../data/patchNotes';
 
 import styles from './News.module.css';
@@ -177,7 +177,7 @@ export default function News() {
 
                 subtitle="Discover the latest development updates."
 
-                backgroundImage="/assets/images/backgroundbanner.jpeg"
+                backgroundImage="/assets/artwork/promotional/news-banner.png"
 
                 size="md"
 
@@ -247,14 +247,10 @@ export default function News() {
                                     />
 
 
-                                    {featuredArticle.isPlaceholder && (
-
+                                    {getNewsImageLabel(featuredArticle) && (
                                         <span className={styles.previewLabel}>
-
-                                            Development Preview
-
+                                            {getNewsImageLabel(featuredArticle)}
                                         </span>
-
                                     )}
 
                                 </div>

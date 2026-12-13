@@ -73,7 +73,7 @@ export default function WishlistSection() {
 
                         <img
 
-                            src="/assets/images/Tnt_battleground.png"
+                            src="/assets/artwork/promotional/wishlist-artwork.png"
 
                             alt="Take Next Target promotional concept artwork"
 
@@ -97,7 +97,7 @@ export default function WishlistSection() {
 
                         <span className={styles.previewLabel}>
 
-                            Concept Preview
+                            Concept Artwork
 
                         </span>
 

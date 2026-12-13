@@ -23,6 +23,7 @@
     background-color: var(--color-surface);
 
     border-bottom: 1px solid var(--color-border);
+    
 
 }
 
@@ -206,6 +207,151 @@
 
         font-size: var(--font-size-xl);
 
+    }
+
+}
+
+/* ==============================
+   CHAMPIONS BANNER
+============================== */
+
+.champions {
+    min-height: clamp(480px, 34vw, 680px);
+}
+
+.champions .backgroundImage {
+    object-position: center top;
+}
+
+.champions .overlay {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.15) 0%,
+            rgba(0, 0, 0, 0.35) 50%,
+            rgba(0, 0, 0, 0.15) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.1) 0%,
+            rgba(0, 0, 0, 0.45) 100%
+        );
+}
+
+@media (min-width: 900px) {
+    .champions .title {
+        max-width: 44vw;
+        font-size: clamp(2rem, 3.4vw, 4.5rem);
+    }
+}
+
+@media (max-width: 899px) {
+    .champions {
+        flex-direction: column;
+        min-height: 0;
+        padding-block: 0;
+        background-color: var(--color-background);
+    }
+
+    .champions .backgroundImage {
+        position: relative;
+        inset: auto;
+
+        width: 100%;
+        height: auto;
+
+        display: block;
+        object-fit: contain;
+    }
+
+    .champions .overlay {
+        display: none;
+    }
+
+    .champions .content {
+        padding-block: var(--space-xl);
+    }
+}
+
+/* ==============================
+   COMMUNITY BANNER
+============================== */
+
+.community {
+    min-height: clamp(420px, 36vw, 680px);
+}
+
+.community .backgroundImage {
+    object-position: center top;
+}
+
+@media (max-width: 899px) {
+
+    .community {
+        flex-direction: column;
+        min-height: 0;
+        padding-block: 0;
+
+        background-color: var(--color-background);
+    }
+
+    .community .backgroundImage {
+        position: relative;
+        inset: auto;
+
+        width: 100%;
+        height: auto;
+
+        display: block;
+        object-fit: contain;
+    }
+
+    .community .overlay {
+        display: none;
+    }
+
+    .community .content {
+        padding-block: var(--space-xl);
+    }
+
+}
+
+/* ==============================
+   CONTACT US BANNER
+============================== */
+
+.contact {
+    min-height: clamp(300px, 40vw, 480px);
+}
+
+@media (min-width: 1024px) {
+
+    .contact {
+        min-height: clamp(480px, 32vw, 600px);
+    }
+
+    .contact .backgroundImage {
+        object-position: center 25%;
+    }
+
+}
+
+/* ==============================
+   SERVICE STATUS BANNER
+============================== */
+
+.serviceStatus {
+    min-height: clamp(300px, 40vw, 480px);
+}
+
+@media (min-width: 1024px) {
+
+    .serviceStatus {
+        min-height: clamp(480px, 32vw, 580px);
+    }
+
+    .serviceStatus .backgroundImage {
+        object-position: center;
     }
 
 }

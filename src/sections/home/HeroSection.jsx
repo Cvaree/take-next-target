@@ -1,10 +1,5 @@
-
-import { useRef } from 'react';
-
 import {
     motion as Motion,
-    useScroll,
-    useTransform,
     useReducedMotion
 } from 'motion/react';
 
@@ -65,33 +60,7 @@ const reducedItemVariants = {
 
 export default function HeroSection() {
 
-    const heroRef = useRef(null);
-
     const shouldReduceMotion = useReducedMotion();
-
-
-    // Scroll progress
-
-    const { scrollYProgress } = useScroll({
-
-        target: heroRef,
-
-        offset: ['start start', 'end start']
-
-    });
-
-
-    // Background animation
-
-    const backgroundScale = useTransform(
-
-        scrollYProgress,
-
-        [0, 1],
-
-        [1.12, 1]
-
-    );
 
 
     const activeItemVariants = shouldReduceMotion
@@ -101,31 +70,27 @@ export default function HeroSection() {
 
     return (
 
-        <section
-            ref={heroRef}
-            className={styles.hero}
-            aria-labelledby="hero-title"
-        >
+            <section
+                className={styles.hero}
+                aria-labelledby="hero-title"
+            >
 
             {/* Background image */}
 
-            <Motion.img
-
-                src="/assets/images/backgroundbanner.jpeg"
-
-                alt=""
-
-                className={styles.backgroundImage}
-
-                fetchPriority="high"
-
-                style={{
-                    scale: shouldReduceMotion
-                        ? 1
-                        : backgroundScale
-                }}
-
+            <picture>
+            <source
+                media="(max-width: 767px)"
+                srcSet="/assets/artwork/promotional/home-hero-mobile-v02.png"
             />
+
+            <img
+                src="/assets/artwork/promotional/home-hero-desktop.png"
+                alt=""
+                className={styles.backgroundImage}
+                fetchPriority="high"
+                loading="eager"
+            />
+            </picture>
 
 
             {/* Background overlays */}

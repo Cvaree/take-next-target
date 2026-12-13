@@ -161,7 +161,7 @@ export default function AboutGame() {
 
                 subtitle="Four teams. One objective. Be the last team standing."
 
-                backgroundImage="/assets/gallery/4.png"
+                backgroundImage="/assets/artwork/promotional/about-game-banner.png"
 
                 size="md"
 
@@ -228,25 +228,16 @@ export default function AboutGame() {
                     >
 
                         <div className={styles.overviewMedia}>
-
                             <img
-
-                                src="/assets/images/gameplay.png"
-
-                                alt="Early gameplay preview showing characters running through an outdoor environment"
-
+                                src="/assets/artwork/gameplay/gameplay-overview-v03.png"
+                                alt="Concept artwork depicting a bomb-carrying champion attempting to pass the bomb to another player while other champions use their abilities"
                                 loading="lazy"
-
                                 decoding="async"
-
                             />
 
                             <span className={styles.previewLabel}>
-
-                                Development Preview
-
+                                Concept Artwork
                             </span>
-
                         </div>
 
 
@@ -463,28 +454,16 @@ export default function AboutGame() {
                                 <div className={styles.cardMedia}>
 
                                     <img
-
                                         src={mechanic.image}
-
                                         alt={mechanic.alt}
-
                                         loading="lazy"
-
                                         decoding="async"
-
                                     />
 
-
-                                    {mechanic.isPlaceholder && (
-
-                                        <span
-                                            className={styles.previewLabel}
-                                        >
-
-                                            Preview
-
+                                    {mechanic.imageType === 'concept' && (
+                                        <span className={styles.previewLabel}>
+                                            Concept Artwork
                                         </span>
-
                                     )}
 
                                 </div>
@@ -547,25 +526,9 @@ export default function AboutGame() {
 
                     >
 
-                        <div
-
-                            className={styles.championsVisual}
-
-                            aria-hidden="true"
-
-                        >
-
-                            <img
-
-                                src="/assets/logos/TakeNextLogo.png"
-
-                                alt=""
-
-                                loading="lazy"
-
-                            />
-
-                        </div>
+                        <span className={styles.previewLabel}>
+                            Concept Artwork
+                        </span>
 
 
                         <span className={styles.eyebrow}>

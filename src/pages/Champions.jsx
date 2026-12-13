@@ -135,8 +135,8 @@ export default function Champions() {
                 title="Choose Your Champion"
                 eyebrow="Find your playstyle"
                 subtitle="Discover the characters behind Take Next Target."
-                backgroundImage="/assets/images/backgroundbanner.jpeg"
-                size="md"
+                backgroundImage="/assets/artwork/champions/champions-banner.png"
+                size="champions"
             />
 
 

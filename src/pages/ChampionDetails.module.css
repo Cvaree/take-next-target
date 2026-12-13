@@ -52,7 +52,7 @@
     background:
         radial-gradient(
             ellipse at 75% 50%,
-            rgba(245, 166, 35, 0.09),
+            rgb(var(--champion-accent-rgb) / 0.14),
             transparent 65%
         ),
         var(--color-background);
@@ -211,7 +211,7 @@
 
     background: radial-gradient(
         ellipse at center,
-        rgba(245, 166, 35, 0.10),
+        rgb(var(--champion-accent-rgb) / 0.16),
         transparent 65%
     );
 }
@@ -226,19 +226,22 @@
 
 .outerRing {
     width: 82%;
-    border: 1px solid rgba(245, 166, 35, 0.15);
+
+    border: 1px solid
+        rgb(var(--champion-accent-rgb) / 0.20);
 }
 
 .innerRing {
     width: 67%;
-    border: 1px dashed rgba(245, 166, 35, 0.25);
-}
 
+    border: 1px dashed
+        rgb(var(--champion-accent-rgb) / 0.35);
+}
 .artworkInitial {
     position: absolute;
     z-index: -1;
 
-    color: rgba(245, 166, 35, 0.055);
+    color: rgb(var(--champion-accent-rgb) / 0.085);
 
     font-size: clamp(12rem, 24vw, 25rem);
     font-weight: var(--font-weight-bold);
@@ -264,6 +267,26 @@
     width: 32%;
     height: auto;
     color: var(--color-text-muted);
+}
+
+.artworkLabel {
+    position: absolute;
+    top: var(--space-md);
+    left: var(--space-md);
+    z-index: 1;
+
+    padding: var(--space-xs) var(--space-sm);
+
+    color: var(--color-primary);
+    background-color: rgba(0, 0, 0, 0.85);
+
+    border: 1px solid rgba(245, 166, 35, 0.2);
+    border-radius: var(--radius-sm);
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
 .artworkNote {

@@ -60,9 +60,11 @@ export const gameMechanics = [
 
         category: 'Character Mechanics',
 
-        image: '/assets/images/bombthrowing.png',
+        image: '/assets/artwork/gameplay/about-abilities.png',
 
-        alt: 'Early preview of the bomb-passing mechanic',
+        imageType: 'concept',
+
+        alt: 'Electrical, Witch and Scientist demonstrating their character abilities',
 
         description:
             'Characters feature passive, tactical and ultimate abilities that provide different ways to approach opponents, avoid the bomb and adapt to changing situations.',
@@ -77,9 +79,11 @@ export const gameMechanics = [
 
         category: 'Multiplayer Experience',
 
-        image: '/assets/images/cover.png',
+        image: '/assets/artwork/gameplay/about-online-madness.png',
 
-        alt: 'Early environment concept artwork',
+        imageType: 'concept',
+
+        alt: 'Multiple players competing simultaneously in a chaotic desert town environment',
 
         description:
             'Compete in multiplayer matches with up to 16 players. Different characters, abilities and player decisions contribute to the unpredictable nature of each match.',
@@ -94,9 +98,11 @@ export const gameMechanics = [
 
         category: 'Tactical Gameplay',
 
-        image: '/assets/images/collaborativework.png',
+        image: '/assets/artwork/gameplay/about-team-strategy.png',
 
-        alt: 'Early development preview of the game environment',
+        imageType: 'concept',
+
+        alt: 'Two teammates coordinating their movements behind cover while observing a bomb-carrying opponent',
 
         description:
             'Coordinate your movements, make decisions under pressure and use the surrounding environment to help your team survive the competition.',
@@ -106,7 +112,6 @@ export const gameMechanics = [
 
 ];
 
-
 export const powerUps = [
 
     {
@@ -115,6 +120,12 @@ export const powerUps = [
         title: 'Speed Boost',
 
         category: 'Mobility',
+
+        image: '/assets/artwork/powerups/powerup-speed-boost.png',
+
+        imageType: 'concept',
+
+        alt: 'Concept artwork illustrating increased movement speed',
 
         description:
             'Gain increased movement speed to improve your mobility during the match.',
@@ -130,6 +141,12 @@ export const powerUps = [
 
         category: 'Ability Management',
 
+        image: '/assets/artwork/powerups/powerup-cooldown-reduction.png',
+
+        imageType: 'concept',
+
+        alt: 'Concept artwork illustrating the cooldown reduction power-up',
+
         description:
             'Reduce ability cooldowns and gain more opportunities to use your character abilities.',
 
@@ -143,6 +160,12 @@ export const powerUps = [
         title: 'Teleportation',
 
         category: 'Positioning',
+
+        image: '/assets/artwork/powerups/powerup-teleportation.png',
+
+        imageType: 'concept',
+
+        alt: 'Concept artwork illustrating the teleportation power-up',
 
         description:
             'Change your position through the teleportation power-up.',

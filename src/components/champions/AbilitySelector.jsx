@@ -161,47 +161,81 @@ function AbilityMedia({ ability }) {
     const hasImage =
         ability.image && ability.image !== failedImage;
 
+    const isConceptArtwork =
+        !hasVideo &&
+        hasImage &&
+        ability.imageType === 'concept';
+
     const mediaLabel = ability.name ?? 'Ability';
 
     return (
-        <div className={styles.mediaPanel}>
-            {hasVideo ? (
-                <video
-                    key={ability.video}
-                    src={ability.video}
-                    controls
-                    playsInline
-                    preload="none"
-                    aria-label={`${mediaLabel} demonstration`}
-                    className={styles.abilityVideo}
-                    onError={() => setFailedVideo(ability.video)}
-                />
-            ) : hasImage ? (
-                <img
-                    src={ability.image}
-                    alt={`${mediaLabel} visual preview`}
-                    className={styles.abilityImage}
-                    loading="lazy"
-                    decoding="async"
-                    onError={() => setFailedImage(ability.image)}
-                />
-            ) : (
-                <div className={styles.mediaFallback}>
-                    <Film
-                        size={48}
-                        strokeWidth={1.4}
-                        aria-hidden="true"
+        <figure className={styles.mediaFigure}>
+
+            <div className={styles.mediaPanel}>
+
+                {hasVideo ? (
+                    <video
+                        key={ability.video}
+                        src={ability.video}
+                        controls
+                        playsInline
+                        preload="none"
+                        aria-label={`${mediaLabel} demonstration`}
+                        className={styles.abilityVideo}
+                        onError={() => setFailedVideo(ability.video)}
                     />
 
-                    <span>Demonstration Unavailable</span>
+                ) : hasImage ? (
+                    <>
+                        <img
+                            src={ability.image}
+                            alt={
+                                isConceptArtwork
+                                    ? 'Character ability concept artwork'
+                                    : `${mediaLabel} visual preview`
+                            }
+                            className={styles.abilityImage}
+                            loading="lazy"
+                            decoding="async"
+                            onError={() => setFailedImage(ability.image)}
+                        />
 
-                    <p>
-                        Visual material will appear here
-                        when available.
-                    </p>
-                </div>
+                        {isConceptArtwork && (
+                            <span className={styles.artworkLabel}>
+                                Concept Artwork
+                            </span>
+                        )}
+                    </>
+
+                ) : (
+                    <div className={styles.mediaFallback}>
+
+                        <Film
+                            size={48}
+                            strokeWidth={1.4}
+                            aria-hidden="true"
+                        />
+
+                        <span>Demonstration Unavailable</span>
+
+                        <p>
+                            Visual material will appear here
+                            when available.
+                        </p>
+
+                    </div>
+                )}
+
+            </div>
+
+            {isConceptArtwork && (
+                <figcaption className={styles.mediaCaption}>
+                    General ability concept.
+                    Not an actual in-game demonstration.
+                </figcaption>
             )}
-        </div>
+
+        </figure>
     );
 }
 

@@ -247,26 +247,25 @@ export default function PowerUpsSection() {
                 </Motion.div>
 
 
-                {/* Actual development preview */}
+                {/* Selected power-up artwork */}
 
                 <figure className={styles.preview}>
 
                     <img
-
-                        src="/assets/images/powerups.png"
-
-                        alt="Early gameplay preview showing a green movement power-up"
-
+                        src={selectedPowerUp.image}
+                        alt={selectedPowerUp.alt}
                         loading="lazy"
-
                         decoding="async"
-
                     />
 
+                    {selectedPowerUp.imageType === 'concept' && (
+                        <span className={styles.previewLabel}>
+                            Concept Artwork
+                        </span>
+                    )}
+
                     <figcaption>
-
-                        Early power-up development preview
-
+                        {selectedPowerUp.title} — Power-up Preview
                     </figcaption>
 
                 </figure>

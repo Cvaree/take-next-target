@@ -259,9 +259,8 @@
 
 .preview {
     width: 100%;
-    max-width: 900px;
 
-    margin-inline: auto;
+    position: relative;
 
     overflow: hidden;
 
@@ -280,6 +279,29 @@
     object-fit: contain;
 
     background-color: var(--color-background);
+}
+
+.previewLabel {
+    position: absolute;
+
+    top: var(--space-md);
+    left: var(--space-md);
+
+    padding:
+        var(--space-2xs)
+        var(--space-sm);
+
+    background-color: rgba(0, 0, 0, 0.85);
+
+    color: var(--color-primary);
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    border-radius: var(--radius-sm);
 }
 
 .preview figcaption {

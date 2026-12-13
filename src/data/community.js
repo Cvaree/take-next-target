@@ -39,14 +39,20 @@ export const communityChannels = [
 export const communityEvents = [
 
     {
-        id: 'test-event',
+        id: 'community-challenge-preview',
 
-        title: 'Test Community Event',
+        title: 'Community Challenge',
 
-        meta: 'Development Test',
+        meta: 'Event Preview',
+
+        image: '/assets/artwork/promotional/community-events.png',
+
+        imageType: 'concept',
+
+        alt: 'Concept artwork depicting a community competition',
 
         description:
-            'This temporary entry is used to verify the community event layout.'
+            'A preview of future community challenges where players could compete, connect and share their experiences. No official event has been announced yet.'
     }
 
 ];
@@ -55,18 +61,20 @@ export const communityEvents = [
 export const communityCreations = [
 
     {
-        id: 'test-creation',
+        id: 'community-showcase-preview',
 
-        title: 'Test Community Creation',
+        title: 'Community Creations Showcase',
 
-        meta: 'Layout Preview',
+        meta: 'Community Preview',
 
-        image: '/assets/images/gameplay.png',
+        image: '/assets/artwork/promotional/community-spotlight.png',
 
-        alt: '',
+        imageType: 'concept',
+
+        alt: 'Concept artwork depicting a showcase of community creations',
 
         description:
-            'This temporary entry verifies the rendering of community content with an image.'
+            'A preview of the space dedicated to future fan art, creative projects and memorable gameplay moments shared by the community.'
     }
 
 ];

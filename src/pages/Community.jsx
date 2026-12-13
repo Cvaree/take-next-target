@@ -4,8 +4,6 @@ import {
     MessagesSquare,
     Newspaper,
     MessageSquare,
-    CalendarDays,
-    Images,
     ArrowRight,
     ArrowUpRight,
     Plus
@@ -55,9 +53,10 @@ const activitySections = [
 
         title: 'Community Events',
 
-        icon: CalendarDays,
-
         items: communityEvents,
+
+        emptyImage:
+            '/assets/artwork/promotional/community-events.png',
 
         emptyTitle: 'No Upcoming Events',
 
@@ -72,9 +71,10 @@ const activitySections = [
 
         title: 'Community Spotlight',
 
-        icon: Images,
-
         items: communityCreations,
+
+        emptyImage:
+            '/assets/artwork/promotional/community-spotlight.png',
 
         emptyTitle: 'No Published Creations',
 
@@ -129,9 +129,9 @@ export default function Community() {
 
                 subtitle="Be part of the Take Next Target journey."
 
-                backgroundImage="/assets/images/backgroundbanner.jpeg"
+                backgroundImage="/assets/artwork/promotional/community-banner.png"
 
-                size="md"
+                size="community"
 
             />
 
@@ -402,9 +402,6 @@ export default function Community() {
 
                     {activitySections.map(activity => {
 
-                        const Icon = activity.icon;
-
-
                         return (
 
                             <section
@@ -466,19 +463,23 @@ export default function Community() {
 
                                                 {item.image && (
 
-                                                    <img
+                                                    <div className={styles.activityMedia}>
 
-                                                        src={item.image}
+                                                        <img
+                                                            src={item.image}
+                                                            alt={item.alt ?? ''}
+                                                            loading="lazy"
+                                                            decoding="async"
+                                                            className={styles.activityImage}
+                                                        />
 
-                                                        alt={item.alt ?? ''}
+                                                        {item.imageType === 'concept' && (
+                                                            <span className={styles.previewLabel}>
+                                                                Concept Artwork
+                                                            </span>
+                                                        )}
 
-                                                        loading="lazy"
-
-                                                        decoding="async"
-
-                                                        className={styles.activityImage}
-
-                                                    />
+                                                    </div>
 
                                                 )}
 
@@ -519,31 +520,37 @@ export default function Community() {
 
                                 ) : (
 
-                                    <div className={styles.emptyState}>
+                                <div className={styles.emptyState}>
 
-                                        <Icon
+                                    <div className={styles.activityMedia}>
 
-                                            size={48}
-
-                                            aria-hidden="true"
-
+                                        <img
+                                            src={activity.emptyImage}
+                                            alt=""
+                                            loading="lazy"
+                                            decoding="async"
+                                            className={styles.activityImage}
                                         />
 
+                                        <span className={styles.previewLabel}>
+                                            Concept Artwork
+                                        </span>
+
+                                    </div>
+
+                                    <div className={styles.emptyContent}>
 
                                         <h3 className={styles.emptyTitle}>
-
                                             {activity.emptyTitle}
-
                                         </h3>
 
-
                                         <p className={styles.description}>
-
                                             {activity.emptyDescription}
-
                                         </p>
 
                                     </div>
+
+                                </div>
 
                                 )}
 

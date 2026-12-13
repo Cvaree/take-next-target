@@ -44,7 +44,8 @@ export const news = [
 
         title: 'Discover the Gameplay',
         category: 'Gameplay',
-        image: '/assets/images/gameplay.png',
+        image: '/assets/artwork/gameplay/gameplay-overview-v01.png',
+        imageType: 'concept',
         description:
             'Discover the core mechanics behind Take Next Target and its team-based multiplayer action.',
         date: null,
@@ -95,7 +96,8 @@ export const news = [
         ],
 
         category: 'Game Features',
-        image: '/assets/images/powerups.png',
+        image: '/assets/artwork/gameplay/abilities-powerups-v01.png',
+        imageType: 'concept',
         description:
             'Explore abilities and power-ups designed to bring more variety to every match.',
         date: null,
@@ -146,7 +148,8 @@ export const news = [
         ],
 
         category: 'Game World',
-        image: '/assets/images/Tnt_battleground.png',
+        image: '/assets/artwork/world/desert-town-v02.png',
+        imageType: 'concept',
         description:
             'Discover the environments and atmosphere behind the multiplayer action.',
         date: null,
@@ -197,7 +200,8 @@ export const news = [
         ],
 
         category: 'Gameplay',
-        image: '/assets/images/bombthrowing.png',
+        image: '/assets/artwork/promotional/character-group-02.png',
+        imageType: 'concept',
         description:
             'Discover the importance of teamwork and coordination in Take Next Target.',
         date: null,
@@ -248,7 +252,8 @@ export const news = [
         ],
 
         category: 'Development',
-        image: '/assets/images/collaborativework.png',
+        image: '/assets/artwork/promotional/featured-news.png',
+        imageType: 'enhanced-development',
         description:
             'An introduction to the project and the creative process behind its development.',
         date: null,
@@ -297,7 +302,8 @@ export const news = [
 
         title: 'Discover More',
         category: 'Game World',
-        image: '/assets/gallery/8.png',
+        image: '/assets/artwork/world/cinematic-battleground-v01.png',
+        imageType: 'concept',
         description:
             'Explore the visual direction and world of Take Next Target.',
         date: null,
@@ -305,3 +311,22 @@ export const news = [
     }
 
 ];
+
+export function getNewsImageLabel(article) {
+    switch (article.imageType) {
+        case 'concept':
+            return 'Concept Artwork';
+
+        case 'enhanced-development':
+            return 'AI-Enhanced Preview';
+
+        case 'development':
+            return 'Development Screenshot';
+
+        case 'gameplay':
+            return 'Gameplay Screenshot';
+
+        default:
+            return null;
+    }
+}

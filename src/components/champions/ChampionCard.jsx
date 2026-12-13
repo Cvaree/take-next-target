@@ -82,12 +82,12 @@ export default function ChampionCard({ champion, position, rosterSearch = '' }) 
 
                 )}
 
-                {champion.isPreview && (
-
+                {(hasPortrait || champion.isPreview) && (
                     <span className={styles.previewLabel}>
-                        Early Preview
+                        {hasPortrait && champion.media?.imageType === 'concept'
+                            ? 'Concept Artwork'
+                            : 'Early Preview'}
                     </span>
-
                 )}
 
             </div>

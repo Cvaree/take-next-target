@@ -83,7 +83,7 @@ export default function DevInfo() {
                 title="Developer Info"
                 eyebrow="Behind the development"
                 subtitle="Discover the journey behind Take Next Target."
-                backgroundImage="/assets/images/backgroundbanner.jpeg"
+                backgroundImage="/assets/artwork/promotional/dev-info-banner.png"
                 size="md"
             />
 

@@ -402,68 +402,31 @@
 
     gap: var(--space-lg);
 
+    aspect-ratio: 16 / 9;
+    
+    box-sizing: border-box;
+
     padding: clamp(2rem, 6vw, 5rem);
 
-    isolation: isolate;
     overflow: hidden;
 
-    background:
-        radial-gradient(
-            ellipse at top,
-            rgba(245, 166, 35, 0.09),
-            transparent 60%
+    background-color: var(--color-surface);
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.40),
+            rgba(0, 0, 0, 0.65)
         ),
-        var(--color-surface);
+        url('/assets/artwork/gameplay/meet-the-champions.png');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
 
     text-align: center;
-}
-
-.championsPanel::before {
-    content: '';
-
-    position: absolute;
-    inset: 0;
-
-    background-image:
-        linear-gradient(
-            rgba(255, 255, 255, 0.025) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0.025) 1px,
-            transparent 1px
-        );
-
-    background-size: 32px 32px;
-
-    pointer-events: none;
-
-    z-index: -1;
-}
-
-.championsVisual {
-    position: relative;
-
-    display: grid;
-    place-items: center;
-
-    width: min(100%, 180px);
-
-    aspect-ratio: 1 / 1;
-
-    border: 1px dashed rgba(245, 166, 35, 0.4);
-    border-radius: 50%;
-}
-
-.championsVisual img {
-    width: 65%;
-    height: auto;
-
-    object-fit: contain;
 }
 
 .championsDescription {
@@ -577,10 +540,6 @@
     .stepCard,
     .journeyCard {
         padding: var(--space-lg);
-    }
-
-    .championsVisual {
-        width: 130px;
     }
 
     .championsPanel > a {

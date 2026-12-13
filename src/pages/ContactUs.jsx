@@ -353,9 +353,9 @@ export default function ContactUs() {
 
                 subtitle="Questions, feedback or business inquiries? We'd love to hear from you."
 
-                backgroundImage="/assets/images/backgroundbanner.jpeg"
+                backgroundImage="/assets/artwork/promotional/contact-us-banner.png"
 
-                size="md"
+                size="contact"
 
             />
 

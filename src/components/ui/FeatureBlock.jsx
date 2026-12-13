@@ -45,6 +45,7 @@ export default function FeatureBlock({ feature }) {
         title,
         description,
         image,
+        imageType,
         imageAlt,
         animation,
         reversed = false
@@ -111,7 +112,10 @@ export default function FeatureBlock({ feature }) {
 
 
                     <span className={styles.previewLabel}>
-                        Development Preview
+                        {imageType === 'concept' && !isPlaying
+                            ? 'Concept Artwork'
+                            : 'Development Preview'
+                        }
                     </span>
 
 

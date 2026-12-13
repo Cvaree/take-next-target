@@ -413,8 +413,25 @@
 /* ==============================
    EMPTY STATE
 ============================== */
-
 .emptyState {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    overflow: hidden;
+
+    background-color: var(--color-background);
+
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.activityMedia {
+    position: relative;
+}
+
+.emptyContent {
     display: flex;
     flex-direction: column;
 
@@ -425,20 +442,9 @@
 
     gap: var(--space-md);
 
-    min-height: 280px;
-
     padding: var(--space-xl);
 
-    background-color: var(--color-background);
-
-    border: 1px dashed var(--color-border);
-    border-radius: var(--radius-lg);
-
     text-align: center;
-}
-
-.emptyState > svg {
-    color: var(--color-text-muted);
 }
 
 .emptyTitle {
@@ -452,6 +458,29 @@
 
 .emptyState .description {
     max-width: 400px;
+}
+
+.previewLabel {
+    position: absolute;
+
+    top: var(--space-md);
+    left: var(--space-md);
+
+    padding:
+        var(--space-2xs)
+        var(--space-sm);
+
+    background-color: rgba(0, 0, 0, 0.85);
+
+    color: var(--color-primary);
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    border-radius: var(--radius-sm);
 }
 
 
@@ -630,10 +659,6 @@
     .channelIcon {
         width: 52px;
         height: 52px;
-    }
-
-    .emptyState {
-        min-height: 230px;
     }
 
     .faqQuestion {

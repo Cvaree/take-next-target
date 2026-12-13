@@ -233,9 +233,9 @@ export default function ServiceStatus() {
 
                 subtitle="Stay informed about Take Next Target online services."
 
-                backgroundImage="/assets/images/backgroundbanner.jpeg"
+                backgroundImage="/assets/artwork/promotional/service-status-banner.png"
 
-                size="md"
+                size="serviceStatus"
 
             />
 

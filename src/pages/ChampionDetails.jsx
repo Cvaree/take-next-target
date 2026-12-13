@@ -69,6 +69,11 @@ function HeroArtwork({ champion }) {
                     </span>
                 </>
             )}
+            {artwork && champion.media?.imageType === 'concept' && (
+                <span className={styles.artworkLabel}>
+                    Concept Artwork
+                </span>
+            )}
         </div>
     );
 }
@@ -157,6 +162,10 @@ export default function ChampionDetails() {
 
             <section
                 className={styles.heroSection}
+                style={{
+                    '--champion-accent-rgb':
+                        champion.theme?.accentRgb ?? '245 166 35'
+                }}
                 aria-labelledby="champion-name"
             >
                 <div className={`container ${styles.heroContainer}`}>
