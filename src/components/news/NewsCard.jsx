@@ -1,5 +1,6 @@
 
 import styles from './NewsCard.module.css';
+import { getNewsImageLabel } from '../../data/news';
 import { Link } from 'react-router';
 
 export default function NewsCard({ article, archiveSearch = '' }) {
@@ -13,6 +14,15 @@ export default function NewsCard({ article, archiveSearch = '' }) {
         isPlaceholder
     } = article;
 
+    const imageLabel = getNewsImageLabel(article)
+    ?? (isPlaceholder ? 'Preview' : null);
+
+    const parsedDate = date ? new Date(date) : null;
+
+    const hasValidDate =
+    parsedDate !== null &&
+    !Number.isNaN(parsedDate.getTime());
+
     return (
 
 
@@ -20,7 +30,7 @@ export default function NewsCard({ article, archiveSearch = '' }) {
 
                 to={`/news/${article.slug}${archiveSearch}`}
 
-                className={`${styles.card} ${styles.cardLink}`}
+                className={styles.card}
 
                 aria-label={`Read article: ${article.title}`}
 
@@ -39,12 +49,10 @@ export default function NewsCard({ article, archiveSearch = '' }) {
                     className={styles.image}
                 />
 
-                {isPlaceholder && (
-
+                {imageLabel && (
                     <span className={styles.previewLabel}>
-                        Preview
+                        {imageLabel}
                     </span>
-
                 )}
 
             </div>
@@ -60,7 +68,7 @@ export default function NewsCard({ article, archiveSearch = '' }) {
                         {category}
                     </span>
 
-                    {date && (
+                    {hasValidDate  && (
 
                         <time
                             dateTime={date}
@@ -69,7 +77,7 @@ export default function NewsCard({ article, archiveSearch = '' }) {
                             {new Intl.DateTimeFormat('en-US', {
                                 dateStyle: 'medium',
                                 timeZone: 'UTC'
-                            }).format(new Date(date))}
+                            }).format(parsedDate)}
                         </time>
 
                     )}

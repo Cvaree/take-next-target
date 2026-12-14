@@ -288,6 +288,13 @@
     margin: 0;
 }
 
+.mediaCaption {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    text-align: center;
+}
+
 .mediaPanel {
     position: relative;
 
