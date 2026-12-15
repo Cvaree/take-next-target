@@ -16,6 +16,8 @@ import { powerUps } from '../../data/aboutGame';
 
 import styles from './PowerUpsSection.module.css';
 
+import Reveal from '../../components/animations/Reveal';
+
 
 const powerUpIcons = {
 
@@ -58,7 +60,7 @@ export default function PowerUpsSection() {
 
                 {/* Section heading */}
 
-                <div className={styles.heading}>
+                <Reveal className={styles.heading}>
 
                     <span className={styles.eyebrow}>
                         Turn the tide
@@ -83,7 +85,7 @@ export default function PowerUpsSection() {
 
                     </p>
 
-                </div>
+                </Reveal>
 
 
                 {/* Power-up selectors */}

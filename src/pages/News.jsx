@@ -16,6 +16,7 @@ import { patchNotes } from '../data/patchNotes';
 
 import styles from './News.module.css';
 
+import Reveal from '../components/animations/Reveal';
 
 const tabs = [
 
@@ -202,7 +203,7 @@ export default function News() {
 
                         >
 
-                            <div className={styles.heading}>
+                            <Reveal className={styles.heading}>
 
                                 <span className={styles.eyebrow}>
                                     In the spotlight
@@ -225,86 +226,87 @@ export default function News() {
                                     aria-hidden="true"
                                 />
 
-                            </div>
+                            </Reveal>
+
+                            <Reveal distance={16} delay={0.08}>
+                                <article className={styles.featuredArticle}>
+
+                                    <div className={styles.featuredMedia}>
+
+                                        <img
+
+                                            src={featuredArticle.image}
+
+                                            alt=""
+
+                                            loading="lazy"
+
+                                            decoding="async"
+
+                                            className={styles.featuredImage}
+
+                                        />
 
 
-                            <article className={styles.featuredArticle}>
+                                        {getNewsImageLabel(featuredArticle) && (
+                                            <span className={styles.previewLabel}>
+                                                {getNewsImageLabel(featuredArticle)}
+                                            </span>
+                                        )}
 
-                                <div className={styles.featuredMedia}>
-
-                                    <img
-
-                                        src={featuredArticle.image}
-
-                                        alt=""
-
-                                        loading="lazy"
-
-                                        decoding="async"
-
-                                        className={styles.featuredImage}
-
-                                    />
+                                    </div>
 
 
-                                    {getNewsImageLabel(featuredArticle) && (
-                                        <span className={styles.previewLabel}>
-                                            {getNewsImageLabel(featuredArticle)}
+                                    <div className={styles.featuredContent}>
+
+                                        <span className={styles.articleCategory}>
+
+                                            {featuredArticle.category}
+
                                         </span>
-                                    )}
-
-                                </div>
 
 
-                                <div className={styles.featuredContent}>
+                                        <h3 className={styles.featuredTitle}>
 
-                                    <span className={styles.articleCategory}>
+                                            {featuredArticle.title}
 
-                                        {featuredArticle.category}
-
-                                    </span>
+                                        </h3>
 
 
-                                    <h3 className={styles.featuredTitle}>
-
-                                        {featuredArticle.title}
-
-                                    </h3>
-
-
-                                    <span
-                                        className={styles.divider}
-                                        aria-hidden="true"
-                                    />
+                                        <span
+                                            className={styles.divider}
+                                            aria-hidden="true"
+                                        />
 
 
-                                    <p className={styles.featuredDescription}>
+                                        <p className={styles.featuredDescription}>
 
-                                        {featuredArticle.description}
+                                            {featuredArticle.description}
 
-                                    </p>
-
-
-                                    <Button
-
-                                        to={`/news/${featuredArticle.slug}${archiveSearch}`}
-
-                                        variant="primary"
-
-                                        size="md"
-
-                                    >
-
-                                        READ ARTICLE
-
-                                        <ArrowRight size={20} />
-
-                                    </Button>
+                                        </p>
 
 
-                                </div>
+                                        <Button
 
-                            </article>
+                                            to={`/news/${featuredArticle.slug}${archiveSearch}`}
+
+                                            variant="primary"
+
+                                            size="md"
+
+                                        >
+
+                                            READ ARTICLE
+
+                                            <ArrowRight size={20} />
+
+                                        </Button>
+
+
+                                    </div>
+
+                                </article>
+                            </Reveal>
 
                         </section>
 
@@ -321,7 +323,7 @@ export default function News() {
 
                     >
 
-                        <div className={styles.heading}>
+                        <Reveal className={styles.heading}>
 
                             <span className={styles.eyebrow}>
 
@@ -348,7 +350,7 @@ export default function News() {
                                 aria-hidden="true"
                             />
 
-                        </div>
+                        </Reveal>
 
 
                         {/* Main navigation */}
@@ -488,7 +490,11 @@ export default function News() {
 
                         {filteredArticles.length > 0 ? (
 
-                            <div className={styles.newsGrid}>
+                            <Reveal
+                                className={styles.newsGrid}
+                                distance={16}
+                                delay={0.08}
+                            >
 
                                 {filteredArticles.map(article => (
 
@@ -504,7 +510,7 @@ export default function News() {
 
                                 ))}
 
-                            </div>
+                            </Reveal>
 
                         ) : (
 

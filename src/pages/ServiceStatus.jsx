@@ -23,6 +23,8 @@ import {
 
 import styles from './ServiceStatus.module.css';
 
+import Reveal from '../components/animations/Reveal';
+
 
 /* ==============================
    SERVICE ICONS
@@ -505,7 +507,11 @@ export default function ServiceStatus() {
 
                     >
 
-                        <div className={styles.heading}>
+                        <Reveal
+                            className={styles.heading}
+                            direction="fade"
+                            duration={0.45}
+                        >
 
                             <span className={styles.eyebrow}>
                                 Service updates
@@ -533,7 +539,7 @@ export default function ServiceStatus() {
 
                             />
 
-                        </div>
+                        </Reveal>
 
 
                         {incidents.length > 0 ? (
@@ -638,6 +644,8 @@ export default function ServiceStatus() {
 
                     {/* SUPPORT PANEL */}
 
+                    <Reveal distance={16}>
+
                     <section
 
                         className={styles.supportPanel}
@@ -734,6 +742,8 @@ export default function ServiceStatus() {
                         </div>
 
                     </section>
+
+                    </Reveal>
 
                 </div>
 

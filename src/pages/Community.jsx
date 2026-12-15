@@ -26,6 +26,8 @@ import {
 
 import styles from './Community.module.css';
 
+import Reveal from '../components/animations/Reveal';
+
 
 /* ==============================
    COMMUNITY ICONS
@@ -152,7 +154,7 @@ export default function Community() {
 
                     {/* Section introduction */}
 
-                    <div className={styles.heading}>
+                    <Reveal className={styles.heading}>
 
                         <span className={styles.eyebrow}>
 
@@ -194,12 +196,16 @@ export default function Community() {
 
                         </p>
 
-                    </div>
+                    </Reveal>
 
 
                     {/* Discord community hub */}
 
-                    <div className={styles.discordPanel}>
+                    <Reveal
+                        className={styles.discordPanel}
+                        distance={16}
+                        delay={0.08}
+                    >
 
                         <div
 
@@ -284,12 +290,12 @@ export default function Community() {
 
                         </div>
 
-                    </div>
+                    </Reveal>
 
 
                     {/* Additional community channels */}
 
-                    <div className={styles.channelsGrid}>
+                    <Reveal className={styles.channelsGrid}>
 
                         {communityChannels.map(channel => {
 
@@ -379,7 +385,7 @@ export default function Community() {
 
                         })}
 
-                    </div>
+                    </Reveal>
 
                 </div>
 
@@ -414,7 +420,7 @@ export default function Community() {
 
                             >
 
-                                <div className={styles.heading}>
+                                <Reveal  className={styles.heading}>
 
                                     <span className={styles.eyebrow}>
 
@@ -444,12 +450,16 @@ export default function Community() {
 
                                     />
 
-                                </div>
+                                </Reveal>
 
 
                                 {activity.items.length > 0 ? (
 
-                                    <div className={styles.activityList}>
+                                    <Reveal
+                                        className={styles.activityList}
+                                        distance={16}
+                                        delay={0.08}
+                                    >
 
                                         {activity.items.map(item => (
 
@@ -516,11 +526,15 @@ export default function Community() {
 
                                         ))}
 
-                                    </div>
+                                    </Reveal>
 
                                 ) : (
 
-                                <div className={styles.emptyState}>
+                                <Reveal
+                                    className={styles.emptyState}
+                                    distance={16}
+                                    delay={0.08}
+                                >
 
                                     <div className={styles.activityMedia}>
 
@@ -550,7 +564,7 @@ export default function Community() {
 
                                     </div>
 
-                                </div>
+                                </Reveal>
 
                                 )}
 
@@ -579,7 +593,7 @@ export default function Community() {
 
                 <div className={`container ${styles.inner}`}>
 
-                    <div className={styles.centeredHeading}>
+                    <Reveal className={styles.centeredHeading}>
 
                         <span className={styles.eyebrow}>
 
@@ -617,7 +631,7 @@ export default function Community() {
 
                         </p>
 
-                    </div>
+                    </Reveal>
 
 
                     <div className={styles.faqList}>

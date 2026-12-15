@@ -8,6 +8,8 @@ import { news } from '../../data/news';
 
 import styles from './NewsSection.module.css';
 
+import Reveal from '../../components/animations/Reveal';
+
 export default function NewsSection() {
 
     return (
@@ -24,7 +26,7 @@ export default function NewsSection() {
 
                 {/* Section heading */}
 
-                <div className={styles.heading}>
+                <Reveal className={styles.heading}>
 
                     <span className={styles.eyebrow}>
                         Stay up to date
@@ -50,17 +52,26 @@ export default function NewsSection() {
 
                     />
 
-                </div>
+                </Reveal>
 
 
                 {/* News slider */}
 
-                <NewsSlider articles={news} />
+                <Reveal
+                    distance={16}
+                    delay={0.08}
+                >
+                    <NewsSlider articles={news} />
+                </Reveal>
 
 
                 {/* See all news button */}
 
-                <div className={styles.actions}>
+                <Reveal
+                    className={styles.actions}
+                    direction="fade"
+                    duration={0.45}
+                >
 
                     <Button
 
@@ -78,7 +89,7 @@ export default function NewsSection() {
 
                     </Button>
 
-                </div>
+                </Reveal>
 
             </div>
 

@@ -5,6 +5,7 @@ import { galleryImages } from '../../data/gallery';
 
 import styles from './GallerySection.module.css';
 
+import Reveal from '../../components/animations/Reveal';
 
 export default function GallerySection() {
 
@@ -22,7 +23,7 @@ export default function GallerySection() {
 
                 {/* Section heading */}
 
-                <div className={styles.heading}>
+                <Reveal className={styles.heading}>
 
                     <span className={styles.eyebrow}>
                         Explore the world
@@ -50,12 +51,18 @@ export default function GallerySection() {
 
                     />
 
-                </div>
+                </Reveal>
 
 
                 {/* Gallery slider */}
 
-                <GallerySlider images={galleryImages} />
+                <Reveal
+                    distance={16}
+                    duration={0.7}
+                    delay={0.08}
+                >
+                    <GallerySlider images={galleryImages} />
+                </Reveal>
 
             </div>
 

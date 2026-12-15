@@ -16,6 +16,8 @@ import ChampionFilters from '../components/champions/ChampionFilters';
 
 import { champions } from '../data/champions';
 
+import Reveal from '../components/animations/Reveal';
+
 import styles from './Champions.module.css';
 
 
@@ -151,7 +153,7 @@ export default function Champions() {
 
                     {/* SECTION HEADING */}
 
-                    <div className={styles.heading}>
+                    <Reveal className={styles.heading}>
 
                         <span className={styles.eyebrow}>
                             Explore the roster
@@ -176,7 +178,7 @@ export default function Champions() {
                             the development of Take Next Target.
                         </p>
 
-                    </div>
+                    </Reveal>
 
 
                     {/* FILTERS */}

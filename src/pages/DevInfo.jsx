@@ -23,6 +23,8 @@ import {
 
 import styles from './DevInfo.module.css';
 
+import Reveal from '../components/animations/Reveal';
+
 
 /* ==============================
    DEVELOPMENT ICONS
@@ -95,7 +97,7 @@ export default function DevInfo() {
             >
                 <div className={`container ${styles.overviewGrid}`}>
 
-                    <div className={styles.overviewContent}>
+                    <Reveal className={styles.overviewContent}>
                         <span className={styles.eyebrow}>
                             From concept to reality
                         </span>
@@ -133,7 +135,7 @@ export default function DevInfo() {
                             />
                             Game in Development
                         </div>
-                    </div>
+                    </Reveal>
 
                     <figure className={styles.preview}>
                         <img
@@ -158,7 +160,7 @@ export default function DevInfo() {
             >
                 <div className={`container ${styles.inner}`}>
 
-                    <div className={styles.heading}>
+                    <Reveal className={styles.heading}>
                         <span className={styles.eyebrow}>
                             Behind the experience
                         </span>
@@ -179,9 +181,13 @@ export default function DevInfo() {
                             Explore the key areas involved in
                             creating a multiplayer game.
                         </p>
-                    </div>
+                    </Reveal>
 
-                    <div className={styles.areasGrid}>
+                    <Reveal
+                        className={styles.areasGrid}
+                        distance={16}
+                        delay={0.08}
+                    >
                         {developmentAreas.map(area => {
                             const Icon =
                                 areaIcons[area.id] ?? Gamepad2;
@@ -208,7 +214,7 @@ export default function DevInfo() {
                                 </article>
                             );
                         })}
-                    </div>
+                    </Reveal>
 
                 </div>
             </section>
@@ -221,7 +227,7 @@ export default function DevInfo() {
             >
                 <div className={`container ${styles.inner}`}>
 
-                    <div className={styles.heading}>
+                    <Reveal className={styles.heading}>
                         <span className={styles.eyebrow}>
                             The road ahead
                         </span>
@@ -242,7 +248,7 @@ export default function DevInfo() {
                             A high-level overview of development
                             and future milestone information.
                         </p>
-                    </div>
+                    </Reveal>
 
                     <ol className={styles.roadmap}>
                         {developmentRoadmap.map((milestone, index) => {
@@ -309,7 +315,7 @@ export default function DevInfo() {
             >
                 <div className={`container ${styles.inner}`}>
 
-                    <div className={styles.heading}>
+                    <Reveal className={styles.heading}>
                         <span className={styles.eyebrow}>
                             Follow the progress
                         </span>
@@ -330,10 +336,14 @@ export default function DevInfo() {
                             Explore development previews and
                             information about Take Next Target.
                         </p>
-                    </div>
+                    </Reveal>
 
                     {displayedArticles.length > 0 ? (
-                        <div className={styles.updatesGrid}>
+                        <Reveal
+                            className={styles.updatesGrid}
+                            distance={16}
+                            delay={0.08}
+                        >
                             {displayedArticles.map(article => (
                                 <NewsCard
                                     key={article.slug}
@@ -341,9 +351,12 @@ export default function DevInfo() {
                                     archiveSearch={developmentSearch}
                                 />
                             ))}
-                        </div>
+                        </Reveal>
                     ) : (
-                        <div className={styles.emptyState}>
+                        <Reveal
+                            className={styles.emptyState}
+                            distance={16}
+                        >
                             <Newspaper
                                 size={48}
                                 aria-hidden="true"
@@ -357,7 +370,7 @@ export default function DevInfo() {
                                 Development articles will appear
                                 here when available.
                             </p>
-                        </div>
+                        </Reveal>
                     )}
 
                     <div className={styles.updateActions}>
@@ -385,7 +398,10 @@ export default function DevInfo() {
             >
                 <div className="container">
 
-                    <div className={styles.journeyPanel}>
+                    <Reveal
+                        className={styles.journeyPanel}
+                        distance={16}
+                    >
 
                         <Users
                             size={48}
@@ -436,7 +452,7 @@ export default function DevInfo() {
                             </Button>
                         </div>
 
-                    </div>
+                    </Reveal>
 
                 </div>
             </section>

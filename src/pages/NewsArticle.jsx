@@ -12,11 +12,12 @@ import {
 import Button from '../components/ui/Button';
 import NewsCard from '../components/news/NewsCard';
 
-import { news, getNewsImageLabel  } from '../data/news';
+import { news, getNewsImageLabel } from '../data/news';
 import { patchNotes } from '../data/patchNotes';
 
 import styles from './NewsArticle.module.css';
 
+import Reveal from '../components/animations/Reveal';
 
 const allArticles = [
     ...news,
@@ -383,7 +384,7 @@ export default function NewsArticle() {
 
                     >
 
-                        <div className={styles.relatedHeading}>
+                        <Reveal className={styles.relatedHeading}>
 
                             <span className={styles.eyebrow}>
                                 Keep exploring
@@ -406,10 +407,14 @@ export default function NewsArticle() {
                                 aria-hidden="true"
                             />
 
-                        </div>
+                        </Reveal>
 
 
-                        <div className={styles.relatedGrid}>
+                        <Reveal
+                            className={styles.relatedGrid}
+                            distance={16}
+                            delay={0.08}
+                        >
 
                             {relatedArticles.map(item => (
 
@@ -425,7 +430,7 @@ export default function NewsArticle() {
 
                             ))}
 
-                        </div>
+                        </Reveal>
 
                     </section>
 

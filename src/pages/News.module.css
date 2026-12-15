@@ -1,4 +1,3 @@
-
 /* ==============================
    NEWS PAGE
 ============================== */
@@ -149,15 +148,11 @@
 
     inset: 0;
 
-    background: linear-gradient(
+    background: linear-gradient(to bottom,
 
-        to bottom,
+            transparent 65%,
 
-        transparent 65%,
-
-        var(--color-surface)
-
-    );
+            var(--color-surface));
 
     pointer-events: none;
 
@@ -174,8 +169,7 @@
     z-index: 1;
 
     padding:
-        var(--space-2xs)
-        var(--space-sm);
+        var(--space-2xs) var(--space-sm);
 
     background-color: rgba(0, 0, 0, 0.85);
 
@@ -301,8 +295,7 @@
     min-height: 52px;
 
     padding:
-        var(--space-sm)
-        var(--space-xl);
+        var(--space-sm) var(--space-xl);
 
     background-color: var(--color-surface);
 
@@ -322,7 +315,8 @@
     transition:
         background-color var(--transition-fast),
         border-color var(--transition-fast),
-        color var(--transition-fast);
+        color var(--transition-fast),
+        transform var(--transition-fast);
 
 }
 
@@ -381,8 +375,7 @@
     min-height: 44px;
 
     padding:
-        var(--space-xs)
-        var(--space-md);
+        var(--space-xs) var(--space-md);
 
     background-color: transparent;
 
@@ -400,7 +393,8 @@
     transition:
         color var(--transition-fast),
         border-color var(--transition-fast),
-        background-color var(--transition-fast);
+        background-color var(--transition-fast),
+        transform var(--transition-fast);
 
 }
 
@@ -474,8 +468,7 @@
     min-height: 300px;
 
     padding:
-        var(--space-3xl)
-        var(--space-lg);
+        var(--space-3xl) var(--space-lg);
 
     text-align: center;
 
@@ -487,7 +480,7 @@
 }
 
 
-.emptyState > svg {
+.emptyState>svg {
 
     color: var(--color-primary);
 
@@ -615,8 +608,7 @@
     .featuredArticle {
 
         grid-template-columns:
-            minmax(0, 1.1fr)
-            minmax(0, 0.9fr);
+            minmax(0, 1.1fr) minmax(0, 0.9fr);
 
     }
 
@@ -632,15 +624,11 @@
 
     .featuredMedia::after {
 
-        background: linear-gradient(
+        background: linear-gradient(to right,
 
-            to right,
+                transparent 70%,
 
-            transparent 70%,
-
-            var(--color-surface)
-
-        );
+                var(--color-surface));
 
     }
 
@@ -700,6 +688,18 @@
 
 }
 
+/* ==============================
+   PRESS FEEDBACK
+============================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .tab:not(:disabled):active,
+    .filterButton:not(:disabled):active {
+        transform: scale(0.98);
+    }
+
+}
 
 /* ==============================
    REDUCED MOTION

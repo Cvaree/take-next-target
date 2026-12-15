@@ -22,6 +22,8 @@ import {
 
 import styles from './ContactUs.module.css';
 
+import Reveal from '../components/animations/Reveal';
+
 
 const initialFormData = {
     name: '',
@@ -376,7 +378,11 @@ export default function ContactUs() {
 
                     <div className={styles.contactInfo}>
 
-                        <div className={styles.heading}>
+                        <Reveal
+                            className={styles.heading}
+                            direction="fade"
+                            duration={0.45}
+                        >
 
                             <span className={styles.eyebrow}>
                                 Connect with us
@@ -410,7 +416,7 @@ export default function ContactUs() {
 
                             </p>
 
-                        </div>
+                        </Reveal>
 
 
                         {/* Inquiry cards */}
@@ -816,7 +822,10 @@ export default function ContactUs() {
 
                 <div className="container">
 
-                    <div className={styles.discordPanel}>
+                    <Reveal
+                        className={styles.discordPanel}
+                        distance={16}
+                    >
 
                         <div
 
@@ -902,7 +911,7 @@ export default function ContactUs() {
 
                         </div>
 
-                    </div>
+                    </Reveal>
 
                 </div>
 
@@ -919,7 +928,7 @@ export default function ContactUs() {
 
             >
 
-                <div className={`container ${styles.teamContent}`}>
+                <Reveal className={`container ${styles.teamContent}`}>
 
                     <img
 
@@ -990,7 +999,7 @@ export default function ContactUs() {
 
                     </Button>
 
-                </div>
+                </Reveal>
 
             </section>
 

@@ -16,6 +16,8 @@ import { champions } from '../data/champions';
 
 import styles from './ChampionDetails.module.css';
 
+import Reveal from '../components/animations/Reveal';
+
 
 /* CHAMPION ARTWORK */
 
@@ -32,7 +34,12 @@ function HeroArtwork({ champion }) {
     );
 
     return (
-        <div className={styles.heroArtwork}>
+        <Reveal
+            className={styles.heroArtwork}
+            direction="up"
+            distance={24}
+            duration={0.6}
+        >
             <div className={styles.outerRing} aria-hidden="true" />
             <div className={styles.innerRing} aria-hidden="true" />
 
@@ -74,7 +81,7 @@ function HeroArtwork({ champion }) {
                     Concept Artwork
                 </span>
             )}
-        </div>
+        </Reveal>
     );
 }
 
@@ -298,7 +305,7 @@ export default function ChampionDetails() {
             >
                 <div className={`container ${styles.inner}`}>
 
-                    <div className={styles.heading}>
+                    <Reveal className={styles.heading}>
                         <span className={styles.eyebrow}>
                             Master your champion
                         </span>
@@ -314,7 +321,7 @@ export default function ChampionDetails() {
                             className={styles.divider}
                             aria-hidden="true"
                         />
-                    </div>
+                    </Reveal>
 
                     <AbilitySelector
                         key={champion.id}

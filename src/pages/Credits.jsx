@@ -23,6 +23,7 @@ import {
 
 import styles from './Credits.module.css';
 
+import Reveal from '../components/animations/Reveal';
 
 /* ==============================
    CONTRIBUTION ICONS
@@ -139,7 +140,7 @@ export default function Credits() {
 
                 <div className={`container ${styles.introGrid}`}>
 
-                    <div className={styles.introContent}>
+                    <Reveal className={styles.introContent}>
 
                         <span className={styles.eyebrow}>
                             One shared vision
@@ -177,7 +178,7 @@ export default function Credits() {
                             and its promotional website.
                         </p>
 
-                    </div>
+                    </Reveal>
 
                     <div
                         className={styles.brandVisual}
@@ -210,7 +211,7 @@ export default function Credits() {
 
                 <div className={`container ${styles.inner}`}>
 
-                    <div className={styles.heading}>
+                    <Reveal className={styles.heading}>
 
                         <span className={styles.eyebrow}>
                             Creativity meets technology
@@ -233,9 +234,13 @@ export default function Credits() {
                             a multiplayer game to life.
                         </p>
 
-                    </div>
+                    </Reveal>
 
-                    <div className={styles.contributionGrid}>
+                    <Reveal
+                        className={styles.contributionGrid}
+                        distance={16}
+                        delay={0.08}
+                    >
 
                         {creditGroups
                             .filter(group => group.id !== 'website')
@@ -270,7 +275,7 @@ export default function Credits() {
 
                             })}
 
-                    </div>
+                    </Reveal>
 
                 </div>
 
@@ -286,7 +291,7 @@ export default function Credits() {
 
                 <div className={`container ${styles.inner}`}>
 
-                    <div className={styles.heading}>
+                    <Reveal className={styles.heading}>
 
                         <span className={styles.eyebrow}>
                             The contributors
@@ -304,7 +309,7 @@ export default function Credits() {
                             aria-hidden="true"
                         />
 
-                    </div>
+                    </Reveal>
 
                     {groupedCredits.length > 0 ? (
 
@@ -322,7 +327,7 @@ export default function Credits() {
                                         aria-labelledby={`credits-${group.id}`}
                                     >
 
-                                        <div className={styles.groupHeading}>
+                                        <Reveal className={styles.groupHeading}>
 
                                             <Icon
                                                 size={26}
@@ -333,7 +338,7 @@ export default function Credits() {
                                                 {group.title}
                                             </h3>
 
-                                        </div>
+                                        </Reveal>
 
                                         <div className={styles.membersGrid}>
 
@@ -357,7 +362,10 @@ export default function Credits() {
 
                     ) : (
 
-                        <div className={styles.emptyState}>
+                        <Reveal
+                            className={styles.emptyState}
+                            distance={16}
+                        >
 
                             <Users
                                 size={52}
@@ -375,7 +383,7 @@ export default function Credits() {
                                 when available.
                             </p>
 
-                        </div>
+                        </Reveal>
 
                     )}
 
@@ -393,7 +401,10 @@ export default function Credits() {
 
                 <div className="container">
 
-                    <div className={styles.websitePanel}>
+                    <Reveal
+                        className={styles.websitePanel}
+                        distance={16}
+                    >
 
                         <div
                             className={styles.websiteVisual}
@@ -464,7 +475,7 @@ export default function Credits() {
 
                         </div>
 
-                    </div>
+                    </Reveal>
 
                 </div>
 
@@ -478,7 +489,7 @@ export default function Credits() {
                 aria-labelledby="special-thanks-title"
             >
 
-                <div className={`container ${styles.thanksContent}`}>
+                <Reveal className={`container ${styles.thanksContent}`}>
 
                     <HeartHandshake
                         size={52}
@@ -525,7 +536,7 @@ export default function Credits() {
 
                     )}
 
-                </div>
+                </Reveal>
 
             </section>
 
@@ -539,7 +550,10 @@ export default function Credits() {
 
                 <div className="container">
 
-                    <div className={styles.explorePanel}>
+                    <Reveal
+                        className={styles.explorePanel}
+                        distance={16}
+                    >
 
                         <span className={styles.eyebrow}>
                             Discover more
@@ -579,7 +593,7 @@ export default function Credits() {
 
                         </div>
 
-                    </div>
+                    </Reveal>
 
                 </div>
 

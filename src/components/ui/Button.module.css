@@ -34,11 +34,6 @@
 
 }
 
-.button:not(:disabled):active {
-
-    transform: translateY(1px);
-
-}
 
 .button svg {
 
@@ -174,6 +169,14 @@
 
     transform: none;
 
+}
+
+/* ==============================
+   PRESS FEEDBACK
+============================== */
+
+.button:not(:disabled):active {
+    transform: translateY(1px) scale(0.98);
 }
 
 

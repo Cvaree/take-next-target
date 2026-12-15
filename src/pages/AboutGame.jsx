@@ -31,6 +31,7 @@ import { platforms } from '../data/platforms';
 
 import styles from './AboutGame.module.css';
 
+import Reveal from '../components/animations/Reveal';
 
 const gameplayIcons = {
 
@@ -307,7 +308,7 @@ export default function AboutGame() {
 
                     {/* Gameplay steps */}
 
-                    <div className={styles.heading}>
+                    <Reveal className={styles.heading}>
 
                         <span className={styles.eyebrow}>
                             Master the game
@@ -322,7 +323,7 @@ export default function AboutGame() {
                             aria-hidden="true"
                         />
 
-                    </div>
+                    </Reveal>
 
 
                     <ol className={styles.stepsGrid}>
@@ -404,7 +405,7 @@ export default function AboutGame() {
 
                 <div className={`container ${styles.inner}`}>
 
-                    <div className={styles.heading}>
+                    <Reveal className={styles.heading}>
 
                         <span className={styles.eyebrow}>
 
@@ -434,7 +435,7 @@ export default function AboutGame() {
 
                         />
 
-                    </div>
+                    </Reveal>
 
 
                     <div className={styles.mechanicsGrid}>
@@ -615,7 +616,7 @@ export default function AboutGame() {
 
                 <div className={`container ${styles.inner}`}>
 
-                    <div className={styles.centeredHeading}>
+                    <Reveal className={styles.centeredHeading}>
 
                         <span className={styles.eyebrow}>
 
@@ -645,7 +646,7 @@ export default function AboutGame() {
 
                         />
 
-                    </div>
+                    </Reveal>
 
 
                     <div className={styles.journeyGrid}>
