@@ -155,7 +155,7 @@ export default function PowerUpsSection() {
 
                 <Motion.div
 
-                    key={selectedPowerUp.id}
+                    key={`panel-${selectedPowerUp.id}`}
 
                     className={styles.panel}
 
@@ -171,9 +171,8 @@ export default function PowerUpsSection() {
                     }}
 
                     transition={{
-                        duration: shouldReduceMotion
-                            ? 0
-                            : 0.3
+                        duration: shouldReduceMotion ? 0 : 0.3,
+                        ease: [0.16, 1, 0.3, 1]
                     }}
 
                 >
@@ -251,7 +250,26 @@ export default function PowerUpsSection() {
 
                 {/* Selected power-up artwork */}
 
-                <figure className={styles.preview}>
+                <Motion.figure
+
+                    key={`artwork-${selectedPowerUp.id}`}
+
+                    className={styles.preview}
+
+                    initial={
+                        shouldReduceMotion
+                            ? false
+                            : { opacity: 0 }
+                    }
+
+                    animate={{ opacity: 1 }}
+
+                    transition={{
+                        duration: shouldReduceMotion ? 0 : 0.3,
+                        ease: [0.16, 1, 0.3, 1]
+                    }}
+
+                >
 
                     <img
                         src={selectedPowerUp.image}
@@ -270,7 +288,7 @@ export default function PowerUpsSection() {
                         {selectedPowerUp.title} — Power-up Preview
                     </figcaption>
 
-                </figure>
+                </Motion.figure>
 
 
                 <p className={styles.note}>

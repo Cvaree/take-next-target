@@ -37,30 +37,30 @@ export default function SupportSection() {
 
                     className={styles.panel}
 
-                    initial={
-                        shouldReduceMotion
-                            ? false
-                            : {
-                                opacity: 0,
-                                y: 35
-                            }
-                    }
+                    variants={{
+                        hidden: {
+                            opacity: 0,
+                            y: 35
+                        },
 
-                    whileInView={{
-                        opacity: 1,
-                        y: 0
+                        visible: {
+                            opacity: 1,
+                            y: 0
+                        }
                     }}
+
+                    initial={shouldReduceMotion ? false : 'hidden'}
+
+                    whileInView="visible"
 
                     viewport={{
                         once: true,
-                        amount: 0.15
+                        amount: 0.15,
+                        margin: '0px 0px -60px 0px'
                     }}
 
                     transition={{
-                        duration: shouldReduceMotion
-                            ? 0
-                            : 0.7,
-
+                        duration: shouldReduceMotion ? 0 : 0.7,
                         ease: [0.16, 1, 0.3, 1]
                     }}
 
@@ -201,13 +201,59 @@ export default function SupportSection() {
                         <div className={styles.outerRing} />
 
 
-                        <div className={styles.middleRing} />
+                        <Motion.div
+
+                            className={styles.middleRing}
+
+                            variants={{
+                                hidden: {
+                                    opacity: 0,
+                                    scale: 0.88,
+                                    rotate: -35
+                                },
+
+                                visible: {
+                                    opacity: 0.45,
+                                    scale: 1,
+                                    rotate: 0
+                                }
+                            }}
+
+                            transition={{
+                                duration: shouldReduceMotion ? 0 : 0.85,
+                                delay: shouldReduceMotion ? 0 : 0.12,
+                                ease: [0.16, 1, 0.3, 1]
+                            }}
+
+                        />
 
 
                         <div className={styles.innerRing} />
 
 
-                        <div className={styles.logoContainer}>
+                        <Motion.div
+
+                            className={styles.logoContainer}
+
+                            variants={{
+                                hidden: {
+                                    opacity: 0.4,
+                                    scale: 0.94
+                                },
+
+                                visible: {
+                                    opacity: 1,
+                                    scale: 1
+                                }
+                            }}
+
+                            transition={{
+                                duration: shouldReduceMotion ? 0 : 0.65,
+                                delay: shouldReduceMotion ? 0 : 0.18,
+                                ease: [0.16, 1, 0.3, 1]
+                            }}
+
+                        >
 
                             <img
 
@@ -223,7 +269,7 @@ export default function SupportSection() {
 
                             />
 
-                        </div>
+                        </Motion.div>
 
 
                         <span className={styles.markerLeft} />

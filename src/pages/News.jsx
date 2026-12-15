@@ -7,6 +7,12 @@ import {
     ArrowRight
 } from 'lucide-react';
 
+import {
+    AnimatePresence,
+    motion as Motion,
+    useReducedMotion
+} from 'motion/react';
+
 import PageBanner from '../components/ui/PageBanner';
 import Button from '../components/ui/Button';
 import NewsCard from '../components/news/NewsCard';
@@ -45,6 +51,7 @@ export default function News() {
 
     const [searchParams, setSearchParams] = useSearchParams();
 
+    const shouldReduceMotion = useReducedMotion();
 
     // Read active tab from URL
 
@@ -165,6 +172,22 @@ export default function News() {
     }
 
 
+    const contentTransition = {
+
+        initial: shouldReduceMotion
+            ? false
+            : { opacity: 0 },
+
+        animate: {
+            opacity: 1
+        },
+
+        transition: {
+            duration: shouldReduceMotion ? 0 : 0.25,
+            ease: [0.16, 1, 0.3, 1]
+        }
+
+    };
 
     return (
 
@@ -488,96 +511,115 @@ export default function News() {
 
                         {/* Article grid */}
 
-                        {filteredArticles.length > 0 ? (
+                        <Reveal distance={16} delay={0.08}>
 
-                            <Reveal
-                                className={styles.newsGrid}
-                                distance={16}
-                                delay={0.08}
-                            >
+                            <AnimatePresence initial={false}>
 
-                                {filteredArticles.map(article => (
+                                {filteredArticles.length > 0 ? (
 
-                                    <NewsCard
+                                    <Motion.div
 
-                                        key={article.id}
+                                        key={`articles-${activeTab}-${activeCategory}`}
 
-                                        article={article}
+                                        className={styles.newsGrid}
 
-                                        archiveSearch={archiveSearch}
-
-                                    />
-
-                                ))}
-
-                            </Reveal>
-
-                        ) : (
-
-                            /* Empty state */
-
-                            <div className={styles.emptyState}>
-
-                                {activeTab === 'patch-notes'
-
-                                    ? <FileClock
-                                        size={48}
-                                        aria-hidden="true"
-                                    />
-
-                                    : <Newspaper
-                                        size={48}
-                                        aria-hidden="true"
-                                    />
-
-                                }
-
-
-                                <h3 className={styles.emptyTitle}>
-
-                                    {activeTab === 'patch-notes'
-
-                                        ? 'No Patch Notes Yet'
-
-                                        : 'No News Available'}
-
-                                </h3>
-
-
-                                <p className={styles.emptyDescription}>
-
-                                    {activeTab === 'patch-notes'
-
-                                        ? 'Official patch notes will appear here once they are published.'
-
-                                        : 'Development updates will appear here when they become available.'}
-
-                                </p>
-
-
-                                {activeTab === 'patch-notes' && (
-
-                                    <Button
-
-                                        variant="outline"
-
-                                        size="md"
-
-                                        onClick={() => {
-                                            handleTabChange('news');
-                                        }}
+                                        {...contentTransition}
 
                                     >
 
-                                        EXPLORE NEWS
+                                        {filteredArticles.map(article => (
 
-                                    </Button>
+                                            <NewsCard
+
+                                                key={article.id}
+
+                                                article={article}
+
+                                                archiveSearch={archiveSearch}
+
+                                            />
+
+                                        ))}
+
+                                    </Motion.div>
+
+                                ) : (
+
+                                    <Motion.div
+
+                                        key={`empty-${activeTab}-${activeCategory}`}
+
+                                        className={styles.emptyState}
+
+                                        {...contentTransition}
+
+                                    >
+
+                                            {activeTab === 'patch-notes'
+
+                                                ? <FileClock
+                                                    size={48}
+                                                    aria-hidden="true"
+                                                />
+
+                                                : <Newspaper
+                                                    size={48}
+                                                    aria-hidden="true"
+                                                />
+
+                                            }
+
+
+                                            <h3 className={styles.emptyTitle}>
+
+                                                {activeTab === 'patch-notes'
+
+                                                    ? 'No Patch Notes Yet'
+
+                                                    : 'No News Available'}
+
+                                            </h3>
+
+
+                                            <p className={styles.emptyDescription}>
+
+                                                {activeTab === 'patch-notes'
+
+                                                    ? 'Official patch notes will appear here once they are published.'
+
+                                                    : 'Development updates will appear here when they become available.'}
+
+                                            </p>
+
+
+                                            {activeTab === 'patch-notes' && (
+
+                                                <Button
+
+                                                    variant="outline"
+
+                                                    size="md"
+
+                                                    onClick={() => {
+                                                        handleTabChange('news');
+                                                    }}
+
+                                                >
+
+                                                    EXPLORE NEWS
+
+                                                </Button>
+
+                                            )}
+
+
+                                    </Motion.div>
 
                                 )}
 
-                            </div>
+                            </AnimatePresence>
 
-                        )}
+                        </Reveal>
 
                     </section>
 
@@ -590,3 +632,4 @@ export default function News() {
     );
 
 }
+
