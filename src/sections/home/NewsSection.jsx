@@ -1,14 +1,21 @@
 
 import { ArrowRight } from 'lucide-react';
 
-import NewsSlider from '../../components/news/NewsSlider';
 import Button from '../../components/ui/Button';
+
+import { lazy } from 'react';
+
+import DeferredSlider from '../../components/ui/DeferredSlider';
 
 import { news } from '../../data/news';
 
 import styles from './NewsSection.module.css';
 
 import Reveal from '../../components/animations/Reveal';
+
+const NewsSlider = lazy(
+    () => import('../../components/news/NewsSlider')
+);
 
 export default function NewsSection() {
 
@@ -61,7 +68,13 @@ export default function NewsSection() {
                     distance={16}
                     delay={0.08}
                 >
-                    <NewsSlider articles={news} />
+
+                    <DeferredSlider placeholderHeight={450}>
+
+                        <NewsSlider articles={news} />
+
+                    </DeferredSlider>
+
                 </Reveal>
 
 

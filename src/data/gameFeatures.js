@@ -11,6 +11,7 @@ export const gameFeatures = [
             'Four teams compete against each other using bombs. Avoid holding the bomb and pass it to another player to stay alive. At the end of each round, players holding the bomb are eliminated. The last surviving team wins the match.',
 
         image: '/assets/artwork/gameplay/abilities-powerups-v02.webp',
+        mobileImage: '/assets/artwork/gameplay/abilities-powerups-v02-mobile.webp',
 
         imageAlt: 'Early Take Next Target gameplay preview',
 
@@ -27,6 +28,7 @@ export const gameFeatures = [
             'The game features unique characters with passive, tactical and ultimate abilities to help them pass or avoid the bomb. Power-ups spawn throughout the map, granting advantages such as increased speed, reduced cooldowns and teleportation.',
 
         image: '/assets/artwork/gameplay/gameplay-overview-v02.webp',
+        mobileImage: '/assets/artwork/gameplay/gameplay-overview-v02-mobile.webp',
 
         imageAlt: 'Early preview of power-ups in Take Next Target',
 
@@ -43,6 +45,7 @@ export const gameFeatures = [
             'Experience online multiplayer battles with up to 16 players. Unique characters, diverse abilities and different playstyles bring strategic depth and unpredictability to every match.',
 
         image: '/assets/artwork/gameplay/online-maddness.webp',
+        mobileImage: '/assets/artwork/gameplay/online-maddness-mobile.webp',
 
         imageAlt: 'Early character selection interface preview',
 

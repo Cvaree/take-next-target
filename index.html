@@ -6,14 +6,31 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- Preload the critical Home hero image -->
+  <script>
+    if (window.location.pathname === '/') {
+
+      const isMobile = window.matchMedia(
+        '(max-width: 767px)'
+      ).matches;
+
+      const heroPreload = document.createElement('link');
+
+      heroPreload.rel = 'preload';
+      heroPreload.as = 'image';
+      heroPreload.type = 'image/webp';
+
+      heroPreload.setAttribute('fetchpriority', 'high');
+
+      heroPreload.href = isMobile
+        ? '/assets/artwork/promotional/home-hero-mobile-v02.webp'
+        : '/assets/artwork/promotional/home-hero-desktop.webp';
+
+      document.head.appendChild(heroPreload);
+    }
+  </script>
+
   <link rel="icon" type="image/png" href="/assets/logos/TakeNextLogo.png" />
-  <!-- Google Fonts -->
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <title>Take Next Target</title>
 </head>
 

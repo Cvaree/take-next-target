@@ -261,21 +261,29 @@ export default function GallerySlider({
 
                             >
 
-                                <img
+                                <picture className={styles.imagePicture}>
+                                    {image.mobileSrc && (
+                                        <source
+                                            media="(max-width: 767px)"
+                                            srcSet={image.mobileSrc}
+                                        />
+                                    )}
+                                    <img
 
-                                    src={image.src}
+                                        src={image.src}
 
-                                    alt={image.alt}
+                                        alt={image.alt}
 
-                                    loading="lazy"
+                                        loading="lazy"
 
-                                    decoding="async"
+                                        decoding="async"
 
-                                    draggable={false}
+                                        draggable={false}
 
-                                    className={styles.image}
+                                        className={styles.image}
 
-                                />
+                                    />
+                                </picture>
 
 
                                 {image.isPlaceholder && (

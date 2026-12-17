@@ -9,6 +9,7 @@ export default function NewsCard({ article, archiveSearch = '' }) {
         title,
         category,
         image,
+        mobileImage,
         description,
         date,
         isPlaceholder
@@ -41,13 +42,21 @@ export default function NewsCard({ article, archiveSearch = '' }) {
 
             <div className={styles.imageWrapper}>
 
-                <img
-                    src={image}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className={styles.image}
-                />
+                <picture className={styles.imagePicture}>
+                    {mobileImage && (
+                        <source
+                            media="(max-width: 767px)"
+                            srcSet={mobileImage}
+                        />
+                    )}
+                    <img
+                        src={image}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className={styles.image}
+                    />
+                </picture>
 
                 {imageLabel && (
                     <span className={styles.previewLabel}>

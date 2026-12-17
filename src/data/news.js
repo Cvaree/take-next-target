@@ -45,6 +45,7 @@ export const news = [
         title: 'Discover the Gameplay',
         category: 'Gameplay',
         image: '/assets/artwork/gameplay/gameplay-overview-v01.webp',
+        mobileImage: '/assets/artwork/gameplay/gameplay-overview-v01-mobile.webp',
         imageType: 'concept',
         description:
             'Discover the core mechanics behind Take Next Target and its team-based multiplayer action.',
@@ -97,6 +98,7 @@ export const news = [
 
         category: 'Game Features',
         image: '/assets/artwork/gameplay/abilities-powerups-v01.webp',
+        mobileImage: '/assets/artwork/gameplay/abilities-powerups-v01-mobile.webp',
         imageType: 'concept',
         description:
             'Explore abilities and power-ups designed to bring more variety to every match.',
@@ -149,6 +151,7 @@ export const news = [
 
         category: 'Game World',
         image: '/assets/artwork/world/desert-town-v02.webp',
+        mobileImage: '/assets/artwork/world/desert-town-v02-mobile.webp',
         imageType: 'concept',
         description:
             'Discover the environments and atmosphere behind the multiplayer action.',
@@ -201,6 +204,7 @@ export const news = [
 
         category: 'Gameplay',
         image: '/assets/artwork/promotional/character-group-02.webp',
+        mobileImage: '/assets/artwork/promotional/character-group-02-mobile.webp',
         imageType: 'concept',
         description:
             'Discover the importance of teamwork and coordination in Take Next Target.',
@@ -253,6 +257,7 @@ export const news = [
 
         category: 'Development',
         image: '/assets/artwork/promotional/featured-news.webp',
+        mobileImage: '/assets/artwork/promotional/featured-news-mobile.webp',
         imageType: 'enhanced-development',
         description:
             'An introduction to the project and the creative process behind its development.',
@@ -303,6 +308,7 @@ export const news = [
         title: 'Discover More',
         category: 'Game World',
         image: '/assets/artwork/world/cinematic-battleground-v01.webp',
+        mobileImage: '/assets/artwork/world/cinematic-battleground-v01-mobile.webp',
         imageType: 'concept',
         description:
             'Explore the visual direction and world of Take Next Target.',

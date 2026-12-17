@@ -96,19 +96,27 @@ export default function FeatureBlock({ feature }) {
 
                 <div className={styles.imageWrapper}>
 
-                    <img
+                    <picture className={styles.imagePicture}>
+                        {!isPlaying && feature.mobileImage && (
+                            <source
+                                media="(max-width: 767px)"
+                                srcSet={feature.mobileImage}
+                            />
+                        )}
+                        <img
 
-                        src={currentImage}
+                            src={currentImage}
 
-                        alt={imageAlt}
+                            alt={imageAlt}
 
-                        loading="lazy"
+                            loading="lazy"
 
-                        decoding="async"
+                            decoding="async"
 
-                        className={styles.image}
+                            className={styles.image}
 
-                    />
+                        />
+                    </picture>
 
 
                     <span className={styles.previewLabel}>

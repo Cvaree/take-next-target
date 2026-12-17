@@ -1,11 +1,16 @@
-
-import GallerySlider from '../../components/gallery/GallerySlider';
-
 import { galleryImages } from '../../data/gallery';
 
 import styles from './GallerySection.module.css';
 
+import { lazy } from 'react';
+
+import DeferredSlider from '../../components/ui/DeferredSlider';
+
 import Reveal from '../../components/animations/Reveal';
+
+const GallerySlider = lazy(
+    () => import('../../components/gallery/GallerySlider')
+);
 
 export default function GallerySection() {
 
@@ -61,7 +66,13 @@ export default function GallerySection() {
                     duration={0.7}
                     delay={0.08}
                 >
-                    <GallerySlider images={galleryImages} />
+
+                    <DeferredSlider placeholderHeight={320}>
+
+                        <GallerySlider images={galleryImages} />
+
+                    </DeferredSlider>
+
                 </Reveal>
 
             </div>
