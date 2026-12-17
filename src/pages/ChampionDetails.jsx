@@ -56,6 +56,8 @@ function HeroArtwork({ champion }) {
                     alt={`${champion.name} character artwork`}
                     className={styles.heroImage}
                     decoding="async"
+                    loading="eager"
+                    fetchPriority="high"
                     onError={() =>
                         setFailedImages(previous => [
                             ...previous,

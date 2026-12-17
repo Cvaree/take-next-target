@@ -1,20 +1,54 @@
 
+import { lazy } from 'react';
 import { Routes, Route } from 'react-router';
 
 import MainLayout from './components/layout/MainLayout';
 
 import Home from './pages/Home';
-import News from './pages/News';
-import Community from './pages/Community';
-import Champions from './pages/Champions';
-import AboutGame from './pages/AboutGame';
-import Credits from './pages/Credits';
-import DevInfo from './pages/DevInfo';
-import ContactUs from './pages/ContactUs';
-import ServiceStatus from './pages/ServiceStatus';
 import NotFound from './pages/NotFound';
-import NewsArticle from './pages/NewsArticle';
-import ChampionDetails from './pages/ChampionDetails';
+
+
+/* ==============================
+   LAZY LOADED PAGES
+============================== */
+
+const News = lazy(() => import('./pages/News'));
+
+const NewsArticle = lazy(
+    () => import('./pages/NewsArticle')
+);
+
+const Community = lazy(
+    () => import('./pages/Community')
+);
+
+const Champions = lazy(
+    () => import('./pages/Champions')
+);
+
+const ChampionDetails = lazy(
+    () => import('./pages/ChampionDetails')
+);
+
+const AboutGame = lazy(
+    () => import('./pages/AboutGame')
+);
+
+const Credits = lazy(
+    () => import('./pages/Credits')
+);
+
+const DevInfo = lazy(
+    () => import('./pages/DevInfo')
+);
+
+const ContactUs = lazy(
+    () => import('./pages/ContactUs')
+);
+
+const ServiceStatus = lazy(
+    () => import('./pages/ServiceStatus')
+);
 
 function App() {
 

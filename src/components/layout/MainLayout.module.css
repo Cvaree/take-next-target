@@ -28,3 +28,23 @@
     min-width: 0;
 
 }
+
+/* ==============================
+   PAGE LOADING STATE
+============================== */
+
+.pageLoading {
+    display: grid;
+    place-items: center;
+
+    min-height: 50vh;
+
+    padding: var(--space-xl);
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+
+    text-align: center;
+}

@@ -29,6 +29,8 @@ export default function PageBanner({
                     src={backgroundImage}
                     alt=""
                     className={styles.backgroundImage}
+                    loading="eager"
+                    fetchPriority="high"
                 />
 
             )}

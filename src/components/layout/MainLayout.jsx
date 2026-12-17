@@ -1,5 +1,5 @@
 
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
 
 import Header from './Header';
@@ -33,7 +33,18 @@ export default function MainLayout() {
                 className={styles.mainContent}
             >
 
+            <Suspense
+                fallback={
+                    <div
+                        className={styles.pageLoading}
+                        role="status"
+                    >
+                        Loading page...
+                    </div>
+                }
+            >
                 <Outlet />
+            </Suspense>
 
             </main>
 
