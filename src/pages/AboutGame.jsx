@@ -162,7 +162,7 @@ export default function AboutGame() {
 
                 subtitle="Four teams. One objective. Be the last team standing."
 
-                backgroundImage="/assets/artwork/promotional/about-game-banner.png"
+                backgroundImage="/assets/artwork/promotional/about-game-banner.webp"
 
                 size="md"
 
@@ -230,7 +230,7 @@ export default function AboutGame() {
 
                         <div className={styles.overviewMedia}>
                             <img
-                                src="/assets/artwork/gameplay/gameplay-overview-v03.png"
+                                src="/assets/artwork/gameplay/gameplay-overview-v03.webp"
                                 alt="Concept artwork depicting a bomb-carrying champion attempting to pass the bomb to another player while other champions use their abilities"
                                 loading="lazy"
                                 decoding="async"

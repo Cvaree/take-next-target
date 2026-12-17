@@ -58,7 +58,7 @@ const activitySections = [
         items: communityEvents,
 
         emptyImage:
-            '/assets/artwork/promotional/community-events.png',
+            '/assets/artwork/promotional/community-events.webp',
 
         emptyTitle: 'No Upcoming Events',
 
@@ -76,7 +76,7 @@ const activitySections = [
         items: communityCreations,
 
         emptyImage:
-            '/assets/artwork/promotional/community-spotlight.png',
+            '/assets/artwork/promotional/community-spotlight.webp',
 
         emptyTitle: 'No Published Creations',
 
@@ -131,7 +131,7 @@ export default function Community() {
 
                 subtitle="Be part of the Take Next Target journey."
 
-                backgroundImage="/assets/artwork/promotional/community-banner.png"
+                backgroundImage="/assets/artwork/promotional/community-banner.webp"
 
                 size="community"
 

@@ -126,7 +126,7 @@ export default function Credits() {
                 title="Credits"
                 eyebrow="The people behind the project"
                 subtitle="Celebrating the people behind Take Next Target."
-                backgroundImage="/assets/artwork/promotional/credits-banner.png"
+                backgroundImage="/assets/artwork/promotional/credits-banner.webp"
                 size="md"
             />
 

@@ -85,7 +85,7 @@ export default function DevInfo() {
                 title="Developer Info"
                 eyebrow="Behind the development"
                 subtitle="Discover the journey behind Take Next Target."
-                backgroundImage="/assets/artwork/promotional/dev-info-banner.png"
+                backgroundImage="/assets/artwork/promotional/dev-info-banner.webp"
                 size="md"
             />
 
@@ -139,7 +139,7 @@ export default function DevInfo() {
 
                     <figure className={styles.preview}>
                         <img
-                            src="/assets/images/collaborativework.png"
+                            src="/assets/images/collaborativework.webp"
                             alt="Take Next Target development preview"
                             loading="lazy"
                             decoding="async"

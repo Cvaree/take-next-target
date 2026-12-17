@@ -4,7 +4,7 @@ export const galleryImages = [
     {
         id: 1,
         title: 'Early User Interface',
-        src: '/assets/artwork/gallery-update/gallery01.png',
+        src: '/assets/artwork/gallery-update/gallery01.webp',
         alt: 'Early login interface with a desert-themed background',
         isPlaceholder: true
     },
@@ -12,7 +12,7 @@ export const galleryImages = [
     {
         id: 2,
         title: 'Gameplay Preview',
-        src: '/assets/artwork/gallery-update/gallery02.png',
+        src: '/assets/artwork/gallery-update/gallery02.webp',
         alt: 'Two characters running through an outdoor environment',
         isPlaceholder: true
     },
@@ -20,7 +20,7 @@ export const galleryImages = [
     {
         id: 3,
         title: 'Power-ups Preview',
-        src: '/assets/artwork/gallery-update/gallery03.png',
+        src: '/assets/artwork/gallery-update/gallery03.webp',
         alt: 'Character approaching a green speed power-up',
         isPlaceholder: true
     },
@@ -28,7 +28,7 @@ export const galleryImages = [
     {
         id: 4,
         title: 'Environment Preview',
-        src: '/assets/artwork/gallery-update/gallery04.png',
+        src: '/assets/artwork/gallery-update/gallery04.webp',
         alt: 'Gas station surrounded by desert vegetation',
         isPlaceholder: true
     },
@@ -36,7 +36,7 @@ export const galleryImages = [
     {
         id: 5,
         title: 'Desert Landscape',
-        src: '/assets/artwork/gallery-update/gallery05.png',
+        src: '/assets/artwork/gallery-update/gallery05.webp',
         alt: 'Desert landscape with wind turbines and a billboard',
         isPlaceholder: true
     }

@@ -32,9 +32,9 @@ export const champions = [
         biography: null,
 
         media: {
-            portrait: '/assets/artwork/champions/electrical/electrical-portrait.png',
-            hero: '/assets/artwork/champions/electrical/electrical-hero.png',
-            thumbnail: '/assets/artwork/champions/electrical/electrical-thumbnail.png',
+            portrait: '/assets/artwork/champions/electrical/electrical-portrait.webp',
+            hero: '/assets/artwork/champions/electrical/electrical-hero.webp',
+            thumbnail: '/assets/artwork/champions/electrical/electrical-thumbnail.webp',
             imageType: 'concept'
         },
 
@@ -52,7 +52,7 @@ export const champions = [
                 rangeMeters: null,
 
                 icon: null,
-                image: '/assets/artwork/gameplay/electrical-ability-preview.png',
+                image: '/assets/artwork/gameplay/electrical-ability-preview.webp',
                 imageType: 'concept',
                 video: null,
 
@@ -80,9 +80,9 @@ export const champions = [
         biography: null,
 
         media: {
-            portrait: '/assets/artwork/champions/witch/witch-portrait.png',
-            hero: '/assets/artwork/champions/witch/witch-hero.png',
-            thumbnail: '/assets/artwork/champions/witch/witch-thumbnail.png',
+            portrait: '/assets/artwork/champions/witch/witch-portrait.webp',
+            hero: '/assets/artwork/champions/witch/witch-hero.webp',
+            thumbnail: '/assets/artwork/champions/witch/witch-thumbnail.webp',
             imageType: 'concept'
         },
 
@@ -100,7 +100,7 @@ export const champions = [
                 rangeMeters: null,
 
                 icon: null,
-                image: '/assets/artwork/gameplay/witch-ability-preview.png',
+                image: '/assets/artwork/gameplay/witch-ability-preview.webp',
                 imageType: 'concept',
                 video: null,
 
@@ -128,9 +128,9 @@ export const champions = [
         biography: null,
 
         media: {
-            portrait: '/assets/artwork/champions/zoo/zoo-portrait.png',
-            hero: '/assets/artwork/champions/zoo/zoo-hero.png',
-            thumbnail: '/assets/artwork/champions/zoo/zoo-thumbnail.png',
+            portrait: '/assets/artwork/champions/zoo/zoo-portrait.webp',
+            hero: '/assets/artwork/champions/zoo/zoo-hero.webp',
+            thumbnail: '/assets/artwork/champions/zoo/zoo-thumbnail.webp',
             imageType: 'concept'
         },
 
@@ -148,7 +148,7 @@ export const champions = [
                 rangeMeters: null,
 
                 icon: null,
-                image: '/assets/artwork/gameplay/zoo-ability-preview.png',
+                image: '/assets/artwork/gameplay/zoo-ability-preview.webp',
                 imageType: 'concept',
                 video: null,
 
@@ -176,9 +176,9 @@ export const champions = [
         biography: null,
 
         media: {
-            portrait: '/assets/artwork/champions/scientist/scientist-portrait.png',
-            hero: '/assets/artwork/champions/scientist/scientist-hero.png',
-            thumbnail: '/assets/artwork/champions/scientist/scientist-thumbnail.png',
+            portrait: '/assets/artwork/champions/scientist/scientist-portrait.webp',
+            hero: '/assets/artwork/champions/scientist/scientist-hero.webp',
+            thumbnail: '/assets/artwork/champions/scientist/scientist-thumbnail.webp',
             imageType: 'concept'
         },
 
@@ -196,7 +196,7 @@ export const champions = [
                 rangeMeters: null,
 
                 icon: null,
-                image: '/assets/artwork/gameplay/scientist-ability-preview.png',
+                image: '/assets/artwork/gameplay/scientist-ability-preview.webp',
                 imageType: 'concept',
                 video: null,
 

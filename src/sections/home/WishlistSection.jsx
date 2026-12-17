@@ -73,7 +73,7 @@ export default function WishlistSection() {
 
                         <img
 
-                            src="/assets/artwork/promotional/wishlist-artwork.png"
+                            src="/assets/artwork/promotional/wishlist-artwork.webp"
 
                             alt="Take Next Target promotional concept artwork"
 

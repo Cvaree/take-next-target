@@ -80,11 +80,11 @@ export default function HeroSection() {
             <picture>
             <source
                 media="(max-width: 767px)"
-                srcSet="/assets/artwork/promotional/home-hero-mobile-v02.png"
+                srcSet="/assets/artwork/promotional/home-hero-mobile-v02.webp"
             />
 
             <img
-                src="/assets/artwork/promotional/home-hero-desktop.png"
+                src="/assets/artwork/promotional/home-hero-desktop.webp"
                 alt=""
                 className={styles.backgroundImage}
                 fetchPriority="high"

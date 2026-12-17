@@ -45,7 +45,7 @@ export const communityEvents = [
 
         meta: 'Event Preview',
 
-        image: '/assets/artwork/promotional/community-events.png',
+        image: '/assets/artwork/promotional/community-events.webp',
 
         imageType: 'concept',
 
@@ -67,7 +67,7 @@ export const communityCreations = [
 
         meta: 'Community Preview',
 
-        image: '/assets/artwork/promotional/community-spotlight.png',
+        image: '/assets/artwork/promotional/community-spotlight.webp',
 
         imageType: 'concept',
 

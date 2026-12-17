@@ -60,7 +60,7 @@ export const gameMechanics = [
 
         category: 'Character Mechanics',
 
-        image: '/assets/artwork/gameplay/about-abilities.png',
+        image: '/assets/artwork/gameplay/about-abilities.webp',
 
         imageType: 'concept',
 
@@ -79,7 +79,7 @@ export const gameMechanics = [
 
         category: 'Multiplayer Experience',
 
-        image: '/assets/artwork/gameplay/about-online-madness.png',
+        image: '/assets/artwork/gameplay/about-online-madness.webp',
 
         imageType: 'concept',
 
@@ -98,7 +98,7 @@ export const gameMechanics = [
 
         category: 'Tactical Gameplay',
 
-        image: '/assets/artwork/gameplay/about-team-strategy.png',
+        image: '/assets/artwork/gameplay/about-team-strategy.webp',
 
         imageType: 'concept',
 
@@ -121,7 +121,7 @@ export const powerUps = [
 
         category: 'Mobility',
 
-        image: '/assets/artwork/powerups/powerup-speed-boost.png',
+        image: '/assets/artwork/powerups/powerup-speed-boost.webp',
 
         imageType: 'concept',
 
@@ -141,7 +141,7 @@ export const powerUps = [
 
         category: 'Ability Management',
 
-        image: '/assets/artwork/powerups/powerup-cooldown-reduction.png',
+        image: '/assets/artwork/powerups/powerup-cooldown-reduction.webp',
 
         imageType: 'concept',
 
@@ -161,7 +161,7 @@ export const powerUps = [
 
         category: 'Positioning',
 
-        image: '/assets/artwork/powerups/powerup-teleportation.png',
+        image: '/assets/artwork/powerups/powerup-teleportation.webp',
 
         imageType: 'concept',
 

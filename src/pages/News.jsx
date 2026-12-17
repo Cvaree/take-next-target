@@ -201,7 +201,7 @@ export default function News() {
 
                 subtitle="Discover the latest development updates."
 
-                backgroundImage="/assets/artwork/promotional/news-banner.png"
+                backgroundImage="/assets/artwork/promotional/news-banner.webp"
 
                 size="md"
 
